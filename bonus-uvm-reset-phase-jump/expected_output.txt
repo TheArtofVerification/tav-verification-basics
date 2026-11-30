@@ -1,0 +1,60 @@
+tav_reset_jump_uvm.sv: expected output
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026. The UVM Report Summary is trimmed.
+
+=============================== (no option): clean ===============================
+UVM_INFO @ 0: reporter [RNTST] Running test tav_reset_test...
+UVM_INFO testbench.sv(222) @ 0: uvm_test_top.env.rst [TAV_RST] reset_phase pass 1: asserting reset for 3 cycles
+UVM_INFO testbench.sv(260) @ 5: uvm_test_top.env.scb [TAV_SCB] Reset seen by the monitor: model cleared to 0
+UVM_INFO testbench.sv(121) @ 35: uvm_test_top.env.agt.drv [TAV_DRV] Reset released: driving
+UVM_INFO testbench.sv(357) @ 35: uvm_test_top [TAV_TEST] main_phase pass 1: starting traffic
+UVM_INFO testbench.sv(267) @ 55: uvm_test_top.env.scb [TAV_SCB] PASS data=1 acc=1
+UVM_INFO testbench.sv(267) @ 75: uvm_test_top.env.scb [TAV_SCB] PASS data=2 acc=3
+UVM_INFO testbench.sv(267) @ 95: uvm_test_top.env.scb [TAV_SCB] PASS data=3 acc=6
+UVM_INFO testbench.sv(267) @ 115: uvm_test_top.env.scb [TAV_SCB] PASS data=4 acc=10
+UVM_INFO testbench.sv(267) @ 135: uvm_test_top.env.scb [TAV_SCB] PASS data=5 acc=15
+UVM_INFO testbench.sv(267) @ 155: uvm_test_top.env.scb [TAV_SCB] PASS data=6 acc=21
+UVM_INFO testbench.sv(267) @ 175: uvm_test_top.env.scb [TAV_SCB] PASS data=7 acc=28
+UVM_INFO testbench.sv(267) @ 195: uvm_test_top.env.scb [TAV_SCB] PASS data=8 acc=36
+UVM_INFO testbench.sv(363) @ 205: uvm_test_top [TAV_TEST] Mid-traffic reset: stopping sequences, then jumping back to pre_reset_phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_phase.svh(1558) @ 205: reporter [PH_JUMP] phase main (schedule uvm_sched, domain uvm) is jumping to phase pre_reset
+UVM_INFO testbench.sv(222) @ 205: uvm_test_top.env.rst [TAV_RST] reset_phase pass 2: asserting reset for 3 cycles
+UVM_INFO testbench.sv(129) @ 215: uvm_test_top.env.agt.drv [TAV_DRV] Reset seen: stopped driving and flushed the sequencer
+UVM_INFO testbench.sv(267) @ 215: uvm_test_top.env.scb [TAV_SCB] PASS data=9 acc=45
+UVM_INFO testbench.sv(260) @ 225: uvm_test_top.env.scb [TAV_SCB] Reset seen by the monitor: model cleared to 0
+UVM_INFO testbench.sv(121) @ 245: uvm_test_top.env.agt.drv [TAV_DRV] Reset released: driving
+UVM_INFO testbench.sv(357) @ 245: uvm_test_top [TAV_TEST] main_phase pass 2: starting traffic
+UVM_INFO testbench.sv(267) @ 265: uvm_test_top.env.scb [TAV_SCB] PASS data=1 acc=1
+UVM_INFO testbench.sv(267) @ 285: uvm_test_top.env.scb [TAV_SCB] PASS data=2 acc=3
+UVM_INFO testbench.sv(267) @ 305: uvm_test_top.env.scb [TAV_SCB] PASS data=3 acc=6
+UVM_INFO testbench.sv(267) @ 325: uvm_test_top.env.scb [TAV_SCB] PASS data=4 acc=10
+UVM_INFO testbench.sv(267) @ 345: uvm_test_top.env.scb [TAV_SCB] PASS data=5 acc=15
+UVM_INFO testbench.sv(267) @ 365: uvm_test_top.env.scb [TAV_SCB] PASS data=6 acc=21
+UVM_INFO testbench.sv(267) @ 385: uvm_test_top.env.scb [TAV_SCB] PASS data=7 acc=28
+UVM_INFO testbench.sv(267) @ 405: uvm_test_top.env.scb [TAV_SCB] PASS data=8 acc=36
+UVM_INFO testbench.sv(267) @ 425: uvm_test_top.env.scb [TAV_SCB] PASS data=9 acc=45
+UVM_INFO testbench.sv(267) @ 445: uvm_test_top.env.scb [TAV_SCB] PASS data=10 acc=55
+UVM_INFO testbench.sv(267) @ 465: uvm_test_top.env.scb [TAV_SCB] PASS data=11 acc=66
+UVM_INFO testbench.sv(267) @ 485: uvm_test_top.env.scb [TAV_SCB] PASS data=12 acc=78
+UVM_INFO testbench.sv(267) @ 505: uvm_test_top.env.scb [TAV_SCB] PASS data=13 acc=91
+UVM_INFO testbench.sv(267) @ 525: uvm_test_top.env.scb [TAV_SCB] PASS data=14 acc=105
+UVM_INFO testbench.sv(267) @ 545: uvm_test_top.env.scb [TAV_SCB] PASS data=15 acc=120
+UVM_INFO testbench.sv(267) @ 565: uvm_test_top.env.scb [TAV_SCB] PASS data=16 acc=136
+UVM_INFO testbench.sv(278) @ 585: uvm_test_top.env.scb [TAV_SCB] Steps checked: 25 pass, 0 fail
+
+--- UVM Report Summary ---
+UVM_INFO :   39
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+
+=============================== +BUG=1: scoreboard ignores reset ===============================
+UVM_INFO testbench.sv(267) @ 215: uvm_test_top.env.scb [TAV_SCB] PASS data=9 acc=45
+UVM_INFO testbench.sv(257) @ 225: uvm_test_top.env.scb [TAV_SCB] BUG=1: reset seen but model NOT cleared, still 45
+UVM_INFO testbench.sv(121) @ 245: uvm_test_top.env.agt.drv [TAV_DRV] Reset released: driving
+UVM_INFO testbench.sv(357) @ 245: uvm_test_top [TAV_TEST] main_phase pass 2: starting traffic
+UVM_ERROR testbench.sv(271) @ 265: uvm_test_top.env.scb [TAV_SCB] FAIL data=1 exp acc=46 got acc=1
+UVM_INFO testbench.sv(267) @ 285: uvm_test_top.env.scb [TAV_SCB] PASS data=2 acc=3
+...
+UVM_INFO testbench.sv(267) @ 565: uvm_test_top.env.scb [TAV_SCB] PASS data=16 acc=136
+UVM_INFO testbench.sv(278) @ 585: uvm_test_top.env.scb [TAV_SCB] Steps checked: 24 pass, 1 fail
+UVM_ERROR :    1
