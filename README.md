@@ -29,6 +29,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [UVM Virtual Sequence and Virtual Sequencer: A Complete Guide With a Working Example](https://theartofverification.com/uvm-virtual-sequence/) | [`bonus-uvm-virtual-sequence`](bonus-uvm-virtual-sequence/) |
 | [Virtual Interface in UVM: Pass It with uvm_config_db, Tested on VCS](https://theartofverification.com/uvm-virtual-interface/) | [`bonus-uvm-virtual-interface`](bonus-uvm-virtual-interface/) |
 | [Reset Testing in UVM: phase.jump() With a Working Example](https://theartofverification.com/uvm-reset-phase-jump/) | [`bonus-uvm-reset-phase-jump`](bonus-uvm-reset-phase-jump/) |
+| [SystemVerilog Streaming Operator: Pack, Unpack and Byte Swap](https://theartofverification.com/systemverilog-streaming-operator/) | [`bonus-systemverilog-streaming-operator`](bonus-systemverilog-streaming-operator/) |
 
 ## How to run any demo
 
