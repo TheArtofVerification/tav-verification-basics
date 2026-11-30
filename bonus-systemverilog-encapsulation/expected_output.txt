@@ -1,0 +1,45 @@
+# tav_encap_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026
+UVM_INFO testbench.sv(34) @ 0: reporter [TAV_SIMPLE] 1  deposit 100       : balance = 100
+UVM_INFO testbench.sv(36) @ 0: reporter [TAV_SIMPLE] 2  withdraw 150 -> 0 : balance = 100
+UVM_INFO testbench.sv(38) @ 0: reporter [TAV_SIMPLE] 3  withdraw 30  -> 1 : balance = 70
+
+# tav_encap_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_encap_test...
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 1 balance after deposit(100): 100
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 2 withdraw(150) result / balance: 0 / 100
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 3 withdraw(30) result / balance: 1 / 70
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 4 balance after deposit(-50): 70
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 5 s.get_tag() (protected owner): savings:meera
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 6 savings balance after interest: 220
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 7 a.tav_id / s.tav_id / get_count(): 1 / 2 / 2
+UVM_WARNING testbench.sv(88) @ 0: reporter [TAV_CFG] set_max_len(100) refused: allowed range is 1 to 64
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top [TAV_ENCAP] PASS 8 set_max_len(100) result / value: 0 / 16
+UVM_INFO testbench.sv(170) @ 0: uvm_test_top [TAV_ENCAP] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    1
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CFG]     1
+[TAV_ENCAP]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_encap_uvm.sv, compile option +define+TAV_BUG
+Error-[SV-ICVA-L] Illegal class variable access
+testbench.sv, 149
+  Local member 'tav_balance' of class 'tav_account' is not visible to scope 
+  'tav_encap_test'.
+  Please make sure that the above member is accessed only from its own class 
+  methods as it is declared as local.
+  Please refer to the SystemVerilog LRM (1800-2012) Section 8.18 Data hiding 
+  and encapsulation.
+
+1 error
+CPU time: 4.451 seconds to compile
