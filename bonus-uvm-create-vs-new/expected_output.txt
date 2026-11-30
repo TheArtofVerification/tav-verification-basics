@@ -1,0 +1,117 @@
+# Clean run (no options): Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_create_test...
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 1 new("a") type: tav_item
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 2 new("a") constructors: item.new 
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 3 create("b") type: tav_err_item
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 4 create("b") constructors: item.new err.new 
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 5 create_object_by_name("tav_item") type: tav_err_item
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 6 env.d0 (create, no override at this path): tav_drv
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 7 env.d1 (create, instance override): tav_err_drv
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 8 env.d2 (new, never overridden): tav_drv
+UVM_INFO testbench.sv(147) @ 0: uvm_test_top [TAV_CREATE] env.d1 full name: uvm_test_top.env.d1
+UVM_INFO testbench.sv(148) @ 0: uvm_test_top [TAV_CREATE] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_factory.svh(1645) @ 0: reporter [UVM/FACTORY/PRINT] 
+#### Factory Configuration (*)
+
+Instance Overrides:
+
+  Requested Type  Override Path        Override Type
+  --------------  -------------------  -------------
+  tav_drv         uvm_test_top.env.d1  tav_err_drv
+
+Type Overrides:
+
+  Requested Type  Override Type      
+  --------------  -------------------
+  tav_item        tav_err_item
+
+All types registered with the factory: 58 total
+  Type Name
+  ---------
+  snps_uvm_reg_bank_group
+  snps_uvm_reg_map
+  tav_create_test
+  tav_drv
+  tav_env
+  tav_err_drv
+  tav_err_item
+  tav_item
+(*) Types with no associated type name will be printed as <unknown>
+
+####
+
+
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CREATE]    10
+[TEST_DONE]     1
+[UVM/FACTORY/PRINT]     1
+[UVM/RELNOTES]     1
+
+# +BUG=1 run
+UVM_INFO @ 0: reporter [RNTST] Running test tav_create_test...
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 1 new("a") type: tav_item
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 2 new("a") constructors: item.new 
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 3 create("b") type: tav_err_item
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 4 create("b") constructors: item.new err.new 
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 5 create_object_by_name("tav_item") type: tav_err_item
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 6 env.d0 (create, no override at this path): tav_drv
+UVM_ERROR testbench.sv(114) @ 0: uvm_test_top [TAV_CREATE] FAIL 7 env.d1 (create, instance override): got tav_drv, expected tav_err_drv
+UVM_INFO testbench.sv(110) @ 0: uvm_test_top [TAV_CREATE] PASS 8 env.d2 (new, never overridden): tav_drv
+UVM_INFO testbench.sv(147) @ 0: uvm_test_top [TAV_CREATE] env.d1 full name: uvm_test_top.env.d1
+UVM_INFO testbench.sv(148) @ 0: uvm_test_top [TAV_CREATE] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_factory.svh(1645) @ 0: reporter [UVM/FACTORY/PRINT] 
+#### Factory Configuration (*)
+
+Instance Overrides:
+
+  Requested Type  Override Path        Override Type
+  --------------  -------------------  -------------
+  tav_drv         uvm_test_top.env.d1  tav_err_drv
+
+Type Overrides:
+
+  Requested Type  Override Type      
+  --------------  -------------------
+  tav_item        tav_err_item
+
+All types registered with the factory: 58 total
+  Type Name
+  ---------
+  snps_uvm_reg_bank_group
+  snps_uvm_reg_map
+  tav_create_test
+  tav_drv
+  tav_env
+  tav_err_drv
+  tav_err_item
+  tav_item
+(*) Types with no associated type name will be printed as <unknown>
+
+####
+
+
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CREATE]    10
+[TEST_DONE]     1
+[UVM/FACTORY/PRINT]     1
+[UVM/RELNOTES]     1
