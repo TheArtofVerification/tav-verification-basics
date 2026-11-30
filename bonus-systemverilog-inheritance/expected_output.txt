@@ -1,0 +1,26 @@
+tav_inherit_uvm.sv: expected output
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026. The UVM Report Summary is trimmed.
+
+=============================== (no option): clean ===============================
+UVM_INFO @ 0: reporter [RNTST] Running test tav_inherit_test...
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 1 constructor order: "base.new err.new "
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 2 b.kind()  (not virtual): "base"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 3 b.vkind() (virtual): "err"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 4 len after randomize (c_len replaced): "8"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 5 err after randomize (c_err added): "1"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 6 b.describe() (virtual + super): "len=8 err=1"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 7 shadowed tav_id via parent / child handle: "1/2"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 8 $cast(e2, b) on a child object: "1"
+UVM_INFO testbench.sv(111) @ 0: uvm_test_top [TAV_OOP] PASS 9 $cast(e3, b2) on a base object: "0"
+UVM_INFO testbench.sv(159) @ 0: uvm_test_top [TAV_OOP] Checks: 9 pass, 0 fail
+
+--- UVM Report Summary ---
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+
+=============================== +BUG=1: describe() forgets super ===============================
+UVM_ERROR testbench.sv(115) @ 0: uvm_test_top [TAV_OOP] FAIL 6 b.describe() (virtual + super): got "err=1", expected "len=8 err=1"
+UVM_INFO testbench.sv(159) @ 0: uvm_test_top [TAV_OOP] Checks: 8 pass, 1 fail
+UVM_ERROR :    1
