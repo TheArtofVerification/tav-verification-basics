@@ -1,0 +1,75 @@
+# Clean run (no options): Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_mbox_test...
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=1, mailbox now holds 1
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=2, mailbox now holds 2
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=3, mailbox now holds 3
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=4, mailbox now holds 4
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=5, mailbox now holds 5
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 2 num() after 3 puts: 3
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 1 get() order: 11 22 33
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 3 peek() value / num() after peek: 7/1
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 4 try_get() on empty: 0 at 0
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 5 try_put() on full (bound 2): 0, num=2
+UVM_INFO testbench.sv(82) @ 10000: uvm_test_top.env.drv [TAV_DRV] got tav_id=1 at 10000
+UVM_INFO testbench.sv(82) @ 20000: uvm_test_top.env.drv [TAV_DRV] got tav_id=2 at 20000
+UVM_INFO testbench.sv(82) @ 30000: uvm_test_top.env.drv [TAV_DRV] got tav_id=3 at 30000
+UVM_INFO testbench.sv(82) @ 40000: uvm_test_top.env.drv [TAV_DRV] got tav_id=4 at 40000
+UVM_INFO testbench.sv(134) @ 40000: uvm_test_top [TAV_MBOX] PASS 6 put() 3 and 4 finished at (ns): 10 and 20
+UVM_INFO testbench.sv(82) @ 50000: uvm_test_top.env.drv [TAV_DRV] got tav_id=5 at 50000
+UVM_INFO testbench.sv(134) @ 55000: uvm_test_top [TAV_MBOX] PASS 7 get() value / waited (ns): 42 / 15
+UVM_INFO testbench.sv(134) @ 55000: uvm_test_top [TAV_MBOX] PASS 8 tav_id order at the driver: 1 2 3 4 5 
+UVM_INFO testbench.sv(197) @ 55000: uvm_test_top [TAV_MBOX] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 55000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 55000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   22
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_DRV]     5
+[TAV_GEN]     5
+[TAV_MBOX]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# +BUG=1 run
+UVM_INFO @ 0: reporter [RNTST] Running test tav_mbox_test...
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=1, mailbox now holds 1
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=2, mailbox now holds 2
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=3, mailbox now holds 3
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=4, mailbox now holds 4
+UVM_INFO testbench.sv(59) @ 0: uvm_test_top.env.gen [TAV_GEN] put tav_id=5, mailbox now holds 5
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 2 num() after 3 puts: 3
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 1 get() order: 11 22 33
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 3 peek() value / num() after peek: 7/1
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 4 try_get() on empty: 0 at 0
+UVM_INFO testbench.sv(134) @ 0: uvm_test_top [TAV_MBOX] PASS 5 try_put() on full (bound 2): 0, num=2
+UVM_INFO testbench.sv(82) @ 10000: uvm_test_top.env.drv [TAV_DRV] got tav_id=5 at 10000
+UVM_INFO testbench.sv(82) @ 20000: uvm_test_top.env.drv [TAV_DRV] got tav_id=5 at 20000
+UVM_INFO testbench.sv(82) @ 30000: uvm_test_top.env.drv [TAV_DRV] got tav_id=5 at 30000
+UVM_INFO testbench.sv(82) @ 40000: uvm_test_top.env.drv [TAV_DRV] got tav_id=5 at 40000
+UVM_INFO testbench.sv(134) @ 40000: uvm_test_top [TAV_MBOX] PASS 6 put() 3 and 4 finished at (ns): 10 and 20
+UVM_INFO testbench.sv(82) @ 50000: uvm_test_top.env.drv [TAV_DRV] got tav_id=5 at 50000
+UVM_INFO testbench.sv(134) @ 55000: uvm_test_top [TAV_MBOX] PASS 7 get() value / waited (ns): 42 / 15
+UVM_ERROR testbench.sv(138) @ 55000: uvm_test_top [TAV_MBOX] FAIL 8 tav_id order at the driver: got 5 5 5 5 5 , expected 1 2 3 4 5 
+UVM_INFO testbench.sv(197) @ 55000: uvm_test_top [TAV_MBOX] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 55000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 55000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   21
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_DRV]     5
+[TAV_GEN]     5
+[TAV_MBOX]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
