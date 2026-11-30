@@ -1,0 +1,31 @@
+tav_vif_uvm.sv: expected output
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026. The UVM Report Summary is trimmed.
+
+UVM_INFO @ 0: reporter [RNTST] Running test tav_apb_test...
+UVM_INFO testbench.sv(115) @ 0: uvm_test_top.env.agt.drv [TAV_DRV] Got the virtual interface
+UVM_INFO testbench.sv(169) @ 0: uvm_test_top.env.agt.mon [TAV_MON] Got the virtual interface
+UVM_INFO testbench.sv(181) @ 35: uvm_test_top.env.agt.mon [TAV_MON] Saw   WRITE addr=0x00 data=0xa5a50001
+UVM_INFO testbench.sv(145) @ 35: uvm_test_top.env.agt.drv [TAV_DRV] Drove WRITE addr=0x00 data=0xa5a50001
+UVM_INFO testbench.sv(181) @ 65: uvm_test_top.env.agt.mon [TAV_MON] Saw   WRITE addr=0x04 data=0x12345678
+UVM_INFO testbench.sv(145) @ 65: uvm_test_top.env.agt.drv [TAV_DRV] Drove WRITE addr=0x04 data=0x12345678
+UVM_INFO testbench.sv(181) @ 95: uvm_test_top.env.agt.mon [TAV_MON] Saw   WRITE addr=0x08 data=0xdeadbeef
+UVM_INFO testbench.sv(145) @ 95: uvm_test_top.env.agt.drv [TAV_DRV] Drove WRITE addr=0x08 data=0xdeadbeef
+UVM_INFO testbench.sv(181) @ 125: uvm_test_top.env.agt.mon [TAV_MON] Saw   READ  addr=0x00 data=0xa5a50001
+UVM_INFO testbench.sv(211) @ 125: uvm_test_top.env.scb [TAV_SCB] PASS addr=0x00 data=0xa5a50001
+UVM_INFO testbench.sv(145) @ 125: uvm_test_top.env.agt.drv [TAV_DRV] Drove READ  addr=0x00 data=0xa5a50001
+UVM_INFO testbench.sv(181) @ 155: uvm_test_top.env.agt.mon [TAV_MON] Saw   READ  addr=0x04 data=0x12345678
+UVM_INFO testbench.sv(211) @ 155: uvm_test_top.env.scb [TAV_SCB] PASS addr=0x04 data=0x12345678
+UVM_INFO testbench.sv(145) @ 155: uvm_test_top.env.agt.drv [TAV_DRV] Drove READ  addr=0x04 data=0x12345678
+UVM_INFO testbench.sv(181) @ 185: uvm_test_top.env.agt.mon [TAV_MON] Saw   READ  addr=0x08 data=0xdeadbeef
+UVM_INFO testbench.sv(211) @ 185: uvm_test_top.env.scb [TAV_SCB] PASS addr=0x08 data=0xdeadbeef
+UVM_INFO testbench.sv(145) @ 185: uvm_test_top.env.agt.drv [TAV_DRV] Drove READ  addr=0x08 data=0xdeadbeef
+UVM_INFO testbench.sv(222) @ 205: uvm_test_top.env.scb [TAV_SCB] Reads checked: 3 pass, 0 fail
+
+--- UVM Report Summary ---
+UVM_INFO :   21
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+
+Note: line numbers above are from the run with the DUT in design.sv. With this one-file
+version they shift, but the messages, times and results are the same.
