@@ -1,0 +1,51 @@
+# Clean run (no options): Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_this_test...
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 1 p.tav_len (name clash, uses this): 4
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 2 p.tav_id (no clash): 7
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 3 sb holds p itself (1 = same handle): 1
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 4 p.tav_self() == p: 1
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 5 b.tav_ask() on a child object: err
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 6 e.tav_both() (this / super): child/base
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 7 drv parent / full name: uvm_test_top.env / uvm_test_top.env.drv
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 8 it.tav_len with local::tav_len: 5
+UVM_INFO testbench.sv(195) @ 0: uvm_test_top [TAV_THIS] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_THIS]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# +BUG=1 run
+UVM_INFO @ 0: reporter [RNTST] Running test tav_this_test...
+UVM_ERROR testbench.sv(149) @ 0: uvm_test_top [TAV_THIS] FAIL 1 p.tav_len (name clash, uses this): got 0, expected 4
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 2 p.tav_id (no clash): 7
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 3 sb holds p itself (1 = same handle): 1
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 4 p.tav_self() == p: 1
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 5 b.tav_ask() on a child object: err
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 6 e.tav_both() (this / super): child/base
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 7 drv parent / full name: uvm_test_top.env / uvm_test_top.env.drv
+UVM_INFO testbench.sv(145) @ 0: uvm_test_top [TAV_THIS] PASS 8 it.tav_len with local::tav_len: 5
+UVM_INFO testbench.sv(195) @ 0: uvm_test_top [TAV_THIS] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_THIS]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
