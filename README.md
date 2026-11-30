@@ -36,6 +36,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [The this Keyword in SystemVerilog: When and Why](https://theartofverification.com/systemverilog-this-keyword/) | [`bonus-systemverilog-this-keyword`](bonus-systemverilog-this-keyword/) |
 | [Polymorphism in SystemVerilog: One Handle, Many Classes](https://theartofverification.com/systemverilog-polymorphism/) | [`bonus-systemverilog-polymorphism`](bonus-systemverilog-polymorphism/) |
 | [Encapsulation in SystemVerilog: local, protected and public](https://theartofverification.com/systemverilog-encapsulation/) | [`bonus-systemverilog-encapsulation`](bonus-systemverilog-encapsulation/) |
+| [randcase vs randsequence in SystemVerilog, With Examples](https://theartofverification.com/systemverilog-randcase-randsequence/) | [`bonus-systemverilog-randcase-randsequence`](bonus-systemverilog-randcase-randsequence/) |
 
 ## How to run any demo
 
