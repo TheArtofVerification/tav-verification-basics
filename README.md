@@ -31,6 +31,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [Reset Testing in UVM: phase.jump() With a Working Example](https://theartofverification.com/uvm-reset-phase-jump/) | [`bonus-uvm-reset-phase-jump`](bonus-uvm-reset-phase-jump/) |
 | [SystemVerilog Streaming Operator: Pack, Unpack and Byte Swap](https://theartofverification.com/systemverilog-streaming-operator/) | [`bonus-systemverilog-streaming-operator`](bonus-systemverilog-streaming-operator/) |
 | [Inheritance in SystemVerilog: extends, super and virtual](https://theartofverification.com/systemverilog-inheritance/) | [`bonus-systemverilog-inheritance`](bonus-systemverilog-inheritance/) |
+| [create() vs new() in UVM: What Changes](https://theartofverification.com/uvm-create-vs-new/) | [`bonus-uvm-create-vs-new`](bonus-uvm-create-vs-new/) |
 
 ## How to run any demo
 
