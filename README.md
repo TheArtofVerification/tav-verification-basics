@@ -33,6 +33,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [Inheritance in SystemVerilog: extends, super and virtual](https://theartofverification.com/systemverilog-inheritance/) | [`bonus-systemverilog-inheritance`](bonus-systemverilog-inheritance/) |
 | [create() vs new() in UVM: What Changes](https://theartofverification.com/uvm-create-vs-new/) | [`bonus-uvm-create-vs-new`](bonus-uvm-create-vs-new/) |
 | [SystemVerilog Mailbox: put, get, Bounded and Parameterized](https://theartofverification.com/systemverilog-mailbox/) | [`bonus-systemverilog-mailbox`](bonus-systemverilog-mailbox/) |
+| [The this Keyword in SystemVerilog: When and Why](https://theartofverification.com/systemverilog-this-keyword/) | [`bonus-systemverilog-this-keyword`](bonus-systemverilog-this-keyword/) |
 
 ## How to run any demo
 
