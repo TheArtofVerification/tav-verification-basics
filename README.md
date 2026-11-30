@@ -35,6 +35,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [SystemVerilog Mailbox: put, get, Bounded and Parameterized](https://theartofverification.com/systemverilog-mailbox/) | [`bonus-systemverilog-mailbox`](bonus-systemverilog-mailbox/) |
 | [The this Keyword in SystemVerilog: When and Why](https://theartofverification.com/systemverilog-this-keyword/) | [`bonus-systemverilog-this-keyword`](bonus-systemverilog-this-keyword/) |
 | [Polymorphism in SystemVerilog: One Handle, Many Classes](https://theartofverification.com/systemverilog-polymorphism/) | [`bonus-systemverilog-polymorphism`](bonus-systemverilog-polymorphism/) |
+| [Encapsulation in SystemVerilog: local, protected and public](https://theartofverification.com/systemverilog-encapsulation/) | [`bonus-systemverilog-encapsulation`](bonus-systemverilog-encapsulation/) |
 
 ## How to run any demo
 
