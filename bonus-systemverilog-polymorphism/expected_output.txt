@@ -1,0 +1,51 @@
+# Clean run (no options): Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_poly_test...
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 1 q[i].kind() (virtual): rd wr err 
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 2 q[i].name() (not virtual): txn txn txn 
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 3 tav_wr handle -> tav_err_wr object, kind(): err
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 4 total cost (1 + 2 + (2+10)): 15
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 5 objects that are a tav_wr: 2
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 6 tav_max for int / string: 9 / cd
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 7 tav_printable handle -> tav_print(): RD
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 8 env.drv type / tav_drive(): tav_err_drv / error drive
+UVM_INFO testbench.sv(195) @ 0: uvm_test_top [TAV_POLY] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_POLY]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# Compile option +define+TAV_BUG
+UVM_INFO @ 0: reporter [RNTST] Running test tav_poly_test...
+UVM_ERROR testbench.sv(142) @ 0: uvm_test_top [TAV_POLY] FAIL 1 q[i].kind() (virtual): got txn txn txn , expected rd wr err 
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 2 q[i].name() (not virtual): txn txn txn 
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 3 tav_wr handle -> tav_err_wr object, kind(): err
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 4 total cost (1 + 2 + (2+10)): 15
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 5 objects that are a tav_wr: 2
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 6 tav_max for int / string: 9 / cd
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 7 tav_printable handle -> tav_print(): RD
+UVM_INFO testbench.sv(138) @ 0: uvm_test_top [TAV_POLY] PASS 8 env.drv type / tav_drive(): tav_err_drv / error drive
+UVM_INFO testbench.sv(195) @ 0: uvm_test_top [TAV_POLY] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_POLY]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
