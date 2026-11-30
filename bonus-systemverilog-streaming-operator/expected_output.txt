@@ -1,0 +1,33 @@
+tav_stream_uvm.sv: expected output
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026. The UVM Report Summary is trimmed.
+
+=============================== (no option): clean ===============================
+UVM_INFO @ 0: reporter [RNTST] Running test tav_stream_test...
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 1a {>>{32'h11223344}}: got 0x11223344
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 1b {<<{32'h11223344}} (bit reverse): got 0x22cc4488
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 2  {<<8{32'h11223344}} (byte reverse): got 0x44332211
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 3  {<<{8'b1100_0001}} (bit reverse): got 0x83
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 4  {<<4{8'hAB}} (nibble swap): got 0xba
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 5  {>>8{32'h11223344}}: got 0x11223344
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 6  48-bit target = {>>{16'hBEEF}}: got 0xbeef00000000
+UVM_INFO testbench.sv(143) @ 0: uvm_test_top [TAV_STREAM] 7  tx addr=0xa5c3 len=3 payload=10 20 30 crc=0x7e
+UVM_INFO testbench.sv(144) @ 0: uvm_test_top [TAV_STREAM] 7  packed 7 bytes: a5 c3 03 10 20 30 7e
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 7a packed byte count: got 0x7
+UVM_INFO testbench.sv(148) @ 0: uvm_test_top [TAV_STREAM] 7  rx addr=0xa5c3 len=3 payload=10 20 30 crc=0x7e
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 7b round trip (1 = same): got 0x1
+UVM_INFO testbench.sv(152) @ 0: uvm_test_top [TAV_STREAM] Checks: 9 pass, 0 fail
+
+--- UVM Report Summary ---
+UVM_INFO :   16
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+
+=============================== +BUG=1: crc unpacked before payload ===============================
+UVM_INFO testbench.sv(143) @ 0: uvm_test_top [TAV_STREAM] 7  tx addr=0xa5c3 len=3 payload=10 20 30 crc=0x7e
+UVM_INFO testbench.sv(144) @ 0: uvm_test_top [TAV_STREAM] 7  packed 7 bytes: a5 c3 03 10 20 30 7e
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_STREAM] PASS 7a packed byte count: got 0x7
+UVM_INFO testbench.sv(148) @ 0: uvm_test_top [TAV_STREAM] 7  rx addr=0xa5c3 len=3 payload=20 30 7e crc=0x10
+UVM_ERROR testbench.sv(93) @ 0: uvm_test_top [TAV_STREAM] FAIL 7b round trip (1 = same): got 0x0, expected 0x1
+UVM_INFO testbench.sv(152) @ 0: uvm_test_top [TAV_STREAM] Checks: 8 pass, 1 fail
+UVM_ERROR :    1
