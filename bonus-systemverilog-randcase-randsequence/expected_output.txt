@@ -1,0 +1,71 @@
+# tav_rcase_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 30 Nov 2026 (counts change with the seed)
+UVM_INFO testbench.sv(22) @ 0: reporter [TAV_SIMPLE] randcase x1000: c1=468 c2=220 c3=312 (expect about 467 / 200 / 333)
+UVM_INFO testbench.sv(32) @ 0: reporter [TAV_SIMPLE] randsequence: one two three
+
+# tav_rcase_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_rcase_test...
+UVM_INFO testbench.sv(62) @ 0: uvm_test_top [TAV_RCASE] 1  counts: 7-weight=7065 3-weight=2935
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 1 7:3 split, first branch in 6500..7500: in range
+UVM_INFO testbench.sv(71) @ 0: uvm_test_top [TAV_RCASE] 2  counts: good=900 err=100
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 2 error packets picked at least once in 1000: yes
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 3 zero-weight branch count: 0
+
+Warning-[RDCE-ZTWW] Randcase zero total weight warning
+testbench.sv, 83
+  Total weight is equal to zero.
+  Please make sure the total weight is larger than zero.
+
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 4 all weights zero, tav_pick: -1
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 5 sequence in order: one two three
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 6 choice counts a / b: a=100 b=0
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 7 if (tav_is_wr) wr else rd: WR
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 8 wr, then repeat(2) of case(tav_op): WR RD RD 
+UVM_INFO testbench.sv(129) @ 0: uvm_test_top [TAV_RCASE] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_RCASE]    11
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_rcase_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_rcase_test...
+UVM_INFO testbench.sv(62) @ 0: uvm_test_top [TAV_RCASE] 1  counts: 7-weight=7065 3-weight=2935
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 1 7:3 split, first branch in 6500..7500: in range
+UVM_INFO testbench.sv(71) @ 0: uvm_test_top [TAV_RCASE] 2  counts: good=1000 err=0
+UVM_ERROR testbench.sv(43) @ 0: uvm_test_top [TAV_RCASE] FAIL 2 error packets picked at least once in 1000: got no, expected yes
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 3 zero-weight branch count: 0
+
+Warning-[RDCE-ZTWW] Randcase zero total weight warning
+testbench.sv, 83
+  Total weight is equal to zero.
+  Please make sure the total weight is larger than zero.
+
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 4 all weights zero, tav_pick: -1
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 5 sequence in order: one two three
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 6 choice counts a / b: a=100 b=0
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 7 if (tav_is_wr) wr else rd: WR
+UVM_INFO testbench.sv(39) @ 0: uvm_test_top [TAV_RCASE] PASS 8 wr, then repeat(2) of case(tav_op): WR RD RD 
+UVM_INFO testbench.sv(129) @ 0: uvm_test_top [TAV_RCASE] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_RCASE]    11
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
