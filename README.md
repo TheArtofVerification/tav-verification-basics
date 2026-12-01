@@ -37,6 +37,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [Polymorphism in SystemVerilog: One Handle, Many Classes](https://theartofverification.com/systemverilog-polymorphism/) | [`bonus-systemverilog-polymorphism`](bonus-systemverilog-polymorphism/) |
 | [Encapsulation in SystemVerilog: local, protected and public](https://theartofverification.com/systemverilog-encapsulation/) | [`bonus-systemverilog-encapsulation`](bonus-systemverilog-encapsulation/) |
 | [randcase vs randsequence in SystemVerilog, With Examples](https://theartofverification.com/systemverilog-randcase-randsequence/) | [`bonus-systemverilog-randcase-randsequence`](bonus-systemverilog-randcase-randsequence/) |
+| [ifdef vs plusargs in SystemVerilog: Compile Time vs Run Time](https://theartofverification.com/systemverilog-ifdef-vs-plusargs/) | [`bonus-systemverilog-ifdef-vs-plusargs`](bonus-systemverilog-ifdef-vs-plusargs/) |
 
 ## How to run any demo
 
