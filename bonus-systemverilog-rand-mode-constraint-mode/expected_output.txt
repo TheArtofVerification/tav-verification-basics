@@ -1,0 +1,295 @@
+# tav_rmode_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 1 Dec 2026 (len values change with the seed)
+UVM_INFO testbench.sv(24) @ 0: reporter [TAV_SIMPLE] rand_mode(0) on addr : addr=a5 len=2
+UVM_INFO testbench.sv(24) @ 0: reporter [TAV_SIMPLE] rand_mode(0) on addr : addr=a5 len=2
+UVM_INFO testbench.sv(24) @ 0: reporter [TAV_SIMPLE] rand_mode(0) on addr : addr=a5 len=5
+UVM_INFO testbench.sv(29) @ 0: reporter [TAV_SIMPLE] c_len off, len == 12 : addr=a5 len=12
+
+# tav_rmode_uvm.sv, no options (checks 3 and 5 fail randomize() on purpose)
+UVM_INFO @ 0: reporter [RNTST] Running test tav_rmode_test...
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 1 addr after 3 randomize() with addr.rand_mode(0): a5 a5 a5 
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 2 addr.rand_mode() / len.rand_mode(): 0 / 1
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit[3:0] len; // rand_mode = ON 
+
+constraint c_len    // (from this) (constraint_mode = ON) (testbench.sv:27)
+{
+   (len inside {[1:8]});
+}
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (testbench.sv:89)
+{
+   (len == 4'hc);
+}
+
+=======================================================
+
+
+Note-[CNST-SATE] Standalone test extracted
+  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 4 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd /home/runner/./simv.cst/testcases;
+  vcs -sverilog extracted_r_4_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=4
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 4
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 89
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 3 len == 12 with c_len on / off, then len: 0 / 1, len=12
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 4 c_len.constraint_mode() / c_addr.constraint_mode(): 0 / 1
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit[7:0] addr = 8'h5; // rand_mode = OFF 
+
+constraint c_addr    // (from this) (constraint_mode = ON) (testbench.sv:28)
+{
+   (addr >= 8'h10);
+}
+
+=======================================================
+
+
+Note-[CNST-SATE] Standalone test extracted
+  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 6 partition 2.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd /home/runner/./simv.cst/testcases;
+  vcs -sverilog extracted_r_6_p_2_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=6
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 6
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 108
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 5 randomize() with frozen addr='h05 and c_addr on: 0
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 6 p.rand_mode(0): randomize() / addr / len: 1 / 20 / 3
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 7 randomize(len): result / addr / len in 1..8: 1 / 77 / 1
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 8 error item: randomize() with tav_len == 0: 1 / len=0
+UVM_INFO testbench.sv(129) @ 0: uvm_test_top [TAV_RMODE] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_RMODE]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_rmode_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_rmode_test...
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 1 addr after 3 randomize() with addr.rand_mode(0): a5 a5 a5 
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 2 addr.rand_mode() / len.rand_mode(): 0 / 1
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit[3:0] len; // rand_mode = ON 
+
+constraint c_len    // (from this) (constraint_mode = ON) (testbench.sv:27)
+{
+   (len inside {[1:8]});
+}
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (testbench.sv:89)
+{
+   (len == 4'hc);
+}
+
+=======================================================
+
+
+Note-[CNST-SATE] Standalone test extracted
+  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 4 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd /home/runner/./simv.cst/testcases;
+  vcs -sverilog extracted_r_4_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=4
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 4
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 89
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit[3:0] len = 4'h0; // rand_mode = OFF 
+
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (testbench.sv:94)
+{
+   (len == 4'hc);
+}
+
+=======================================================
+
+
+Note-[CNST-SATE] Standalone test extracted
+  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 5 partition 1.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd /home/runner/./simv.cst/testcases;
+  vcs -sverilog extracted_r_5_p_1_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=5
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 5
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 94
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+UVM_ERROR testbench.sv(61) @ 0: uvm_test_top [TAV_RMODE] FAIL 3 len == 12 with c_len on / off, then len: got 0 / 0, len=0, expected 0 / 1, len=12
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 4 c_len.constraint_mode() / c_addr.constraint_mode(): 0 / 1
+
+=======================================================
+
+Solver failed when solving following set of constraints 
+
+
+rand bit[7:0] addr = 8'h5; // rand_mode = OFF 
+
+constraint c_addr    // (from this) (constraint_mode = ON) (testbench.sv:28)
+{
+   (addr >= 8'h10);
+}
+
+=======================================================
+
+
+Note-[CNST-SATE] Standalone test extracted
+  A standalone test-case for this failure has automatically been extracted 
+  from randomize serial 6 partition 2.
+  To reproduce the error using the extracted testcase, please use the 
+  following command:
+  cd /home/runner/./simv.cst/testcases;
+  vcs -sverilog extracted_r_6_p_2_inconsistent_constraints.sv -R
+  To reproduce the error using the original design and verbose logging, re-run
+  simulation using:
+  simv +ntb_solver_debug=trace +ntb_solver_debug_filter=6
+  To reproduce the error using the original design and debug the error with 
+  Verdi/DVE:
+  1. re-compile the original design with -debug_access+all, if not already 
+  done so
+  	% vcs -debug_access+all <other options>
+  2. re-run the simulation interactively with -gui/-verdi
+  	% simv -gui/-verdi <other options>
+  3. enter the following commands to begin interactive constraint 
+  inconsistency debug within Verdi/DVE
+  	I. set the breakpoint:	verdi/dve> stop -solver -serial 6
+  	II. run the simulation till it stops:	verdi/dve> run
+  	III. step in the constraint solver:	verdi/dve> step -solver
+
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 108
+  Constraints are inconsistent and cannot be solved.
+  Please check the inconsistent constraints being printed above and rewrite 
+  them.
+
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 5 randomize() with frozen addr='h05 and c_addr on: 0
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 6 p.rand_mode(0): randomize() / addr / len: 1 / 20 / 3
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 7 randomize(len): result / addr / len in 1..8: 1 / 77 / 1
+UVM_INFO testbench.sv(57) @ 0: uvm_test_top [TAV_RMODE] PASS 8 error item: randomize() with tav_len == 0: 1 / len=0
+UVM_INFO testbench.sv(129) @ 0: uvm_test_top [TAV_RMODE] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_RMODE]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
