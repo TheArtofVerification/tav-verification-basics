@@ -38,6 +38,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [Encapsulation in SystemVerilog: local, protected and public](https://theartofverification.com/systemverilog-encapsulation/) | [`bonus-systemverilog-encapsulation`](bonus-systemverilog-encapsulation/) |
 | [randcase vs randsequence in SystemVerilog, With Examples](https://theartofverification.com/systemverilog-randcase-randsequence/) | [`bonus-systemverilog-randcase-randsequence`](bonus-systemverilog-randcase-randsequence/) |
 | [ifdef vs plusargs in SystemVerilog: Compile Time vs Run Time](https://theartofverification.com/systemverilog-ifdef-vs-plusargs/) | [`bonus-systemverilog-ifdef-vs-plusargs`](bonus-systemverilog-ifdef-vs-plusargs/) |
+| [Unique Values in SystemVerilog Without randomize()](https://theartofverification.com/systemverilog-unique-values-without-randomize/) | [`bonus-systemverilog-unique-values`](bonus-systemverilog-unique-values/) |
 
 ## How to run any demo
 
