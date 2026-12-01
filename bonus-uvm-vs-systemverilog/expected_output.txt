@@ -1,0 +1,74 @@
+# tav_uvmsv_simple.sv: Synopsys VCS X-2025.06-SP1, EDA Playground, 1 Dec 2026
+UVM_INFO testbench.sv(43) @ 60: reporter [TAV_SIMPLE] read 'h10 = a0 (expect a0) PASS
+UVM_INFO testbench.sv(45) @ 80: reporter [TAV_SIMPLE] read 'h20 = a1 (expect a1) PASS
+
+# tav_uvmsv_uvm.sv, no options (UVM 1.2)
+UVM_INFO @ 0: reporter [RNTST] Running test tav_uvmsv_test...
+UVM_INFO testbench.sv(110) @ 15: uvm_test_top.env.agt.mon [TAV_MON] WR addr=10 data=a0
+UVM_INFO testbench.sv(110) @ 15: uvm_test_top.env.agt_passive.mon [TAV_MON] WR addr=10 data=a0
+UVM_INFO testbench.sv(110) @ 35: uvm_test_top.env.agt.mon [TAV_MON] WR addr=20 data=a1
+UVM_INFO testbench.sv(110) @ 35: uvm_test_top.env.agt_passive.mon [TAV_MON] WR addr=20 data=a1
+UVM_INFO testbench.sv(110) @ 65: uvm_test_top.env.agt.mon [TAV_MON] RD addr=10 data=a0
+UVM_INFO testbench.sv(110) @ 65: uvm_test_top.env.agt_passive.mon [TAV_MON] RD addr=10 data=a0
+UVM_INFO testbench.sv(110) @ 85: uvm_test_top.env.agt.mon [TAV_MON] RD addr=20 data=a1
+UVM_INFO testbench.sv(110) @ 85: uvm_test_top.env.agt_passive.mon [TAV_MON] RD addr=20 data=a1
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 100: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 1 phase order: build connect eoe run
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 2 sequence length from config_db: 4
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 3 scoreboard items / reads / mismatches: 4 / 2 / 0
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 4 passive agent: driver / monitor: none / built
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 5 factory: scoreboard type: tav_sb_verbose
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 6 TAV_MON shown (2 monitors) / TAV_DBG (UVM_HIGH) shown: 8 / 0
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 7 driver got its virtual interface: yes
+UVM_INFO testbench.sv(230) @ 100: uvm_test_top [TAV_UVMSV] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 100: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   19
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_MON]     8
+[TAV_UVMSV]     8
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_uvmsv_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_uvmsv_test...
+UVM_INFO testbench.sv(110) @ 15: uvm_test_top.env.agt.mon [TAV_MON] WR addr=10 data=a0
+UVM_INFO testbench.sv(110) @ 15: uvm_test_top.env.agt_passive.mon [TAV_MON] WR addr=10 data=a0
+UVM_INFO testbench.sv(110) @ 35: uvm_test_top.env.agt.mon [TAV_MON] WR addr=20 data=a1
+UVM_INFO testbench.sv(110) @ 35: uvm_test_top.env.agt_passive.mon [TAV_MON] WR addr=20 data=a1
+UVM_INFO testbench.sv(110) @ 55: uvm_test_top.env.agt.mon [TAV_MON] RD addr=10 data=00
+UVM_INFO testbench.sv(151) @ 55: uvm_test_top.env.sb [TAV_SB] MISMATCH read 10: got 00, expected a0
+UVM_INFO testbench.sv(110) @ 55: uvm_test_top.env.agt_passive.mon [TAV_MON] RD addr=10 data=00
+UVM_INFO testbench.sv(110) @ 75: uvm_test_top.env.agt.mon [TAV_MON] RD addr=20 data=a0
+UVM_INFO testbench.sv(151) @ 75: uvm_test_top.env.sb [TAV_SB] MISMATCH read 20: got a0, expected a1
+UVM_INFO testbench.sv(110) @ 75: uvm_test_top.env.agt_passive.mon [TAV_MON] RD addr=20 data=a0
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 100: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 1 phase order: build connect eoe run
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 2 sequence length from config_db: 4
+UVM_ERROR testbench.sv(211) @ 100: uvm_test_top [TAV_UVMSV] FAIL 3 scoreboard items / reads / mismatches: got 4 / 2 / 2, expected 4 / 2 / 0
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 4 passive agent: driver / monitor: none / built
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 5 factory: scoreboard type: tav_sb_verbose
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 6 TAV_MON shown (2 monitors) / TAV_DBG (UVM_HIGH) shown: 8 / 0
+UVM_INFO testbench.sv(207) @ 100: uvm_test_top [TAV_UVMSV] PASS 7 driver got its virtual interface: yes
+UVM_INFO testbench.sv(230) @ 100: uvm_test_top [TAV_UVMSV] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 100: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   20
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_MON]     8
+[TAV_SB]     2
+[TAV_UVMSV]     8
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
