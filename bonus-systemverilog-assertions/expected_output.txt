@@ -1,0 +1,89 @@
+# tav_sva_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 1 Dec 2026
+UVM_INFO testbench.sv(20) @ 25: reporter [TAV_SVA] cover hit: two reads in a row, ending at 25
+"testbench.sv", 15: tav_top.a_no_rw_overlap: started at 45ns failed at 45ns
+	Offending '(!(rd && wr))'
+UVM_ERROR testbench.sv(16) @ 45: reporter [TAV_SVA] rd and wr both high at 45
+$finish called from file "testbench.sv", line 28.
+$finish at simulation time                   60
+"testbench.sv", 19: tav_top.c_back_to_back_rd, 6 attempts, 1 match
+
+# tav_sva_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva_test...
+"testbench.sv", 111: tav_sva_test_pkg::\tav_sva_test::run_phase .unnamed$$_1: started at 0ns failed at 0ns
+	Offending '(tav_len inside {[1:8]})'
+UVM_INFO testbench.sv(114) @ 0: uvm_test_top [TAV_SVA] immediate assert caught tav_len = 12
+UVM_INFO testbench.sv(95) @ 0: uvm_test_top [TAV_SVA] PASS 1 immediate assert: pass / fail: 1 / 1
+"testbench.sv", 60: tav_top.u_arb.u_sva.a_no_rw: started at 105ns failed at 105ns
+	Offending '(!(rd && wr))'
+UVM_INFO testbench.sv(63) @ 105: reporter [TAV_SVA] a_no_rw FAILED at 105: rd and wr both high
+Stopping new assertion attempts at time 110ns: level = 0 arg = u_arb.u_sva.a_no_rw (from inst tav_top (testbench.sv:168))
+Starting assertion attempts at time 130ns: level = 0 arg = u_arb.u_sva.a_no_rw (from inst tav_top (testbench.sv:171))
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 2 a_req_gnt failures: 0
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 3 c_req_gnt hits (req then gnt): 3
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 4 c_btb hits (two requests in a row): 1
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 5 rd/wr overlaps driven / a_no_rw failures (one inside $assertoff): 2 / 1
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 6 bind: checker instance path: tav_top.u_arb.u_sva
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 7 req during reset seen (disable iff ignores it): 1
+UVM_INFO testbench.sv(130) @ 150: uvm_test_top [TAV_SVA] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 150: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 150: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA]    10
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  150
+"testbench.sv", 67: tav_top.u_arb.u_sva.c_req_gnt, 15 attempts, 3 match
+"testbench.sv", 68: tav_top.u_arb.u_sva.c_btb, 15 attempts, 1 match
+"testbench.sv", 69: tav_top.u_arb.u_sva.c_rst_req, 15 attempts, 1 match
+
+# tav_sva_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva_test...
+"testbench.sv", 111: tav_sva_test_pkg::\tav_sva_test::run_phase .unnamed$$_1: started at 0ns failed at 0ns
+	Offending '(tav_len inside {[1:8]})'
+UVM_INFO testbench.sv(114) @ 0: uvm_test_top [TAV_SVA] immediate assert caught tav_len = 12
+UVM_INFO testbench.sv(95) @ 0: uvm_test_top [TAV_SVA] PASS 1 immediate assert: pass / fail: 1 / 1
+"testbench.sv", 53: tav_top.u_arb.u_sva.a_req_gnt: started at 85ns failed at 95ns
+	Offending 'gnt'
+UVM_INFO testbench.sv(56) @ 95: reporter [TAV_SVA] a_req_gnt FAILED at 95: req was not granted
+"testbench.sv", 60: tav_top.u_arb.u_sva.a_no_rw: started at 105ns failed at 105ns
+	Offending '(!(rd && wr))'
+UVM_INFO testbench.sv(63) @ 105: reporter [TAV_SVA] a_no_rw FAILED at 105: rd and wr both high
+Stopping new assertion attempts at time 110ns: level = 0 arg = u_arb.u_sva.a_no_rw (from inst tav_top (testbench.sv:168))
+Starting assertion attempts at time 130ns: level = 0 arg = u_arb.u_sva.a_no_rw (from inst tav_top (testbench.sv:171))
+UVM_ERROR testbench.sv(99) @ 150: uvm_test_top [TAV_SVA] FAIL 2 a_req_gnt failures: got 1, expected 0
+UVM_ERROR testbench.sv(99) @ 150: uvm_test_top [TAV_SVA] FAIL 3 c_req_gnt hits (req then gnt): got 2, expected 3
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 4 c_btb hits (two requests in a row): 1
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 5 rd/wr overlaps driven / a_no_rw failures (one inside $assertoff): 2 / 1
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 6 bind: checker instance path: tav_top.u_arb.u_sva
+UVM_INFO testbench.sv(95) @ 150: uvm_test_top [TAV_SVA] PASS 7 req during reset seen (disable iff ignores it): 1
+UVM_INFO testbench.sv(130) @ 150: uvm_test_top [TAV_SVA] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 150: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 150: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA]    11
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  150
+"testbench.sv", 67: tav_top.u_arb.u_sva.c_req_gnt, 15 attempts, 2 match
+"testbench.sv", 68: tav_top.u_arb.u_sva.c_btb, 15 attempts, 1 match
+"testbench.sv", 69: tav_top.u_arb.u_sva.c_rst_req, 15 attempts, 1 match
