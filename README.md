@@ -41,6 +41,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [Unique Values in SystemVerilog Without randomize()](https://theartofverification.com/systemverilog-unique-values-without-randomize/) | [`bonus-systemverilog-unique-values`](bonus-systemverilog-unique-values/) |
 | [rand_mode vs constraint_mode in SystemVerilog](https://theartofverification.com/systemverilog-rand-mode-constraint-mode/) | [`bonus-systemverilog-rand-mode-constraint-mode`](bonus-systemverilog-rand-mode-constraint-mode/) |
 | [SystemVerilog Assertions: What They Are and Why They Pay Off](https://theartofverification.com/systemverilog-assertions-advantages/) | [`bonus-systemverilog-assertions`](bonus-systemverilog-assertions/) |
+| [UVM vs SystemVerilog: The Real Advantages, Shown in Code](https://theartofverification.com/uvm-vs-systemverilog-advantages/) | [`bonus-uvm-vs-systemverilog`](bonus-uvm-vs-systemverilog/) |
 
 ## How to run any demo
 
