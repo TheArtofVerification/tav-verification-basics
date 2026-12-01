@@ -1,0 +1,60 @@
+# tav_plus_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 1 Dec 2026
+# Run 1: no options
+UVM_INFO testbench.sv(20) @ 0: reporter [TAV_SIMPLE] `ifdef TAV_DEBUG       : off (decided when compiling)
+UVM_INFO testbench.sv(27) @ 0: reporter [TAV_SIMPLE] $test$plusargs TAV_DEBUG: off (decided when running)
+
+# Run 2: +define+TAV_DEBUG (compile) and +TAV_DEBUG (run)
+UVM_INFO testbench.sv(18) @ 0: reporter [TAV_SIMPLE] `ifdef TAV_DEBUG       : ON  (decided when compiling)
+UVM_INFO testbench.sv(25) @ 0: reporter [TAV_SIMPLE] $test$plusargs TAV_DEBUG: ON  (decided when running)
+
+# tav_plus_uvm.sv: Compile +define+TAV_FAST +define+TAV_WIDTH=16 / Run +TAV_VERBOSE +TAV_LEN=12 +TAV_MODE=burst
+UVM_INFO @ 0: reporter [RNTST] Running test tav_plus_test...
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 1 `ifdef TAV_FAST: fast
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 2 $bits(tav_bus) from `TAV_WIDTH: 16
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 3 $test$plusargs("TAV_VERBOSE"): 1
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 4 TAV_QUIET / TAV_ADDR found / tav_addr: 0 / 0 / 1000
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 5 +TAV_LEN=12 read with %d: 1 / 12
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 6 +TAV_MODE=burst read with %s: 1 / burst
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 7 $test$plusargs("TAV_LE") and ("TAV"): 1 / 1
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 8 uvm_cmdline_processor +TAV_MODE=: burst
+UVM_INFO testbench.sv(102) @ 0: uvm_test_top [TAV_PLUS] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_PLUS]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_plus_uvm.sv: same options plus +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_plus_test...
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 1 `ifdef TAV_FAST: fast
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 2 $bits(tav_bus) from `TAV_WIDTH: 16
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 3 $test$plusargs("TAV_VERBOSE"): 1
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 4 TAV_QUIET / TAV_ADDR found / tav_addr: 0 / 0 / 1000
+UVM_ERROR testbench.sv(51) @ 0: uvm_test_top [TAV_PLUS] FAIL 5 +TAV_LEN=12 read with %d: got 1 / 18, expected 1 / 12
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 6 +TAV_MODE=burst read with %s: 1 / burst
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 7 $test$plusargs("TAV_LE") and ("TAV"): 1 / 1
+UVM_INFO testbench.sv(47) @ 0: uvm_test_top [TAV_PLUS] PASS 8 uvm_cmdline_processor +TAV_MODE=: burst
+UVM_INFO testbench.sv(102) @ 0: uvm_test_top [TAV_PLUS] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_PLUS]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
