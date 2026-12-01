@@ -40,6 +40,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [ifdef vs plusargs in SystemVerilog: Compile Time vs Run Time](https://theartofverification.com/systemverilog-ifdef-vs-plusargs/) | [`bonus-systemverilog-ifdef-vs-plusargs`](bonus-systemverilog-ifdef-vs-plusargs/) |
 | [Unique Values in SystemVerilog Without randomize()](https://theartofverification.com/systemverilog-unique-values-without-randomize/) | [`bonus-systemverilog-unique-values`](bonus-systemverilog-unique-values/) |
 | [rand_mode vs constraint_mode in SystemVerilog](https://theartofverification.com/systemverilog-rand-mode-constraint-mode/) | [`bonus-systemverilog-rand-mode-constraint-mode`](bonus-systemverilog-rand-mode-constraint-mode/) |
+| [SystemVerilog Assertions: What They Are and Why They Pay Off](https://theartofverification.com/systemverilog-assertions-advantages/) | [`bonus-systemverilog-assertions`](bonus-systemverilog-assertions/) |
 
 ## How to run any demo
 
