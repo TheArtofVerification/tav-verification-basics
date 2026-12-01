@@ -1,0 +1,66 @@
+# tav_uniq_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 1 Dec 2026 (the shuffled order changes with the seed)
+UVM_INFO testbench.sv(14) @ 0: reporter [TAV_SIMPLE] after fill    : '{0, 1, 2, 3, 4, 5, 6, 7, 8, 9} 
+UVM_INFO testbench.sv(17) @ 0: reporter [TAV_SIMPLE] after shuffle : '{8, 6, 7, 9, 5, 0, 1, 4, 2, 3} 
+UVM_INFO testbench.sv(20) @ 0: reporter [TAV_SIMPLE] sorted again  : '{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+
+# tav_uniq_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_uniq_test...
+UVM_INFO testbench.sv(79) @ 0: uvm_test_top [TAV_UNIQ] 1  shuffled: '{5, 8, 3, 7, 0, 1, 9, 4, 2, 6} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 1 sorted copy vs tav_ref: same
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 2 different values after shuffle: 10
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 3 size after shuffle: 10
+UVM_INFO testbench.sv(91) @ 0: uvm_test_top [TAV_UNIQ] 4  addresses: '{284, 280, 272, 260, 276, 264, 256, 268} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 4 addresses: different / all aligned: 8 / 1
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 5 fill with i/2: different values out of 10: 5
+UVM_INFO testbench.sv(112) @ 0: uvm_test_top [TAV_UNIQ] 6  picked: '{3, 8, 7, 2, 6, 9, 0, 5, 1, 4} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 6 pick until unused: different values out of 10: 10
+UVM_INFO testbench.sv(121) @ 0: uvm_test_top [TAV_UNIQ] 7  took '{10, 0, 90} , 7 left
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 7 taken different / left in pool: 3 / 7
+UVM_INFO testbench.sv(127) @ 0: uvm_test_top [TAV_UNIQ] 8  randomized: '{78, 62, 76, 5, 96, 56, 59, 27, 35, 71} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 8 unique constraint: different values out of 10: 10
+UVM_INFO testbench.sv(131) @ 0: uvm_test_top [TAV_UNIQ] Checks: 8 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   17
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_UNIQ]    14
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_uniq_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_uniq_test...
+UVM_INFO testbench.sv(79) @ 0: uvm_test_top [TAV_UNIQ] 1  shuffled: '{5, 8, 3, 7, 0, 1, 9, 4, 2, 6} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 1 sorted copy vs tav_ref: same
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 2 different values after shuffle: 10
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 3 size after shuffle: 10
+UVM_INFO testbench.sv(91) @ 0: uvm_test_top [TAV_UNIQ] 4  addresses: '{284, 280, 272, 260, 276, 264, 256, 268} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 4 addresses: different / all aligned: 8 / 1
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 5 fill with i/2: different values out of 10: 5
+UVM_INFO testbench.sv(112) @ 0: uvm_test_top [TAV_UNIQ] 6  picked: '{3, 8, 7, 7, 8, 2, 3, 6, 6, 9} 
+UVM_ERROR testbench.sv(55) @ 0: uvm_test_top [TAV_UNIQ] FAIL 6 pick until unused: different values out of 10: got 6, expected 10
+UVM_INFO testbench.sv(121) @ 0: uvm_test_top [TAV_UNIQ] 7  took '{80, 10, 0} , 7 left
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 7 taken different / left in pool: 3 / 7
+UVM_INFO testbench.sv(127) @ 0: uvm_test_top [TAV_UNIQ] 8  randomized: '{50, 89, 6, 2, 91, 14, 76, 74, 47, 90} 
+UVM_INFO testbench.sv(51) @ 0: uvm_test_top [TAV_UNIQ] PASS 8 unique constraint: different values out of 10: 10
+UVM_INFO testbench.sv(131) @ 0: uvm_test_top [TAV_UNIQ] Checks: 7 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   16
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_UNIQ]    14
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
