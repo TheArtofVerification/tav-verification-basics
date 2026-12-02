@@ -1,0 +1,279 @@
+# tav_ops_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 2 Dec 2026
+"testbench.sv", 15: tav_top.a_same: started at 15ns failed at 15ns
+	Offending 'gnt'
+UVM_INFO testbench.sv(16) @ 15: reporter [TAV_OPS] a_same (req |-> gnt) FAILED at 15
+"testbench.sv", 19: tav_top.a_next: started at 35ns failed at 45ns
+	Offending 'gnt'
+UVM_INFO testbench.sv(20) @ 45: reporter [TAV_OPS] a_next (req |=> gnt) FAILED at 45
+$finish called from file "testbench.sv", line 27.
+$finish at simulation time                   50
+
+# tav_ops_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_ops_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 280: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 1 ##2      req |-> ##2 ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 2 ##[1:3]  req |-> ##[1:3] ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 3 |->      ack |-> busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 4 |=>      ack |=> !busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 5 $rose    req |=> $rose(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 6 $fell    ack |=> $fell(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 7 a_fixed attempts: real (req high) / vacuous: 3 / 23
+UVM_INFO testbench.sv(147) @ 280: uvm_test_top [TAV_OPS] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 280: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_OPS]     8
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  280
+"testbench.sv", 84: tav_top.u_sva.c_overlap, 28 attempts, 3 match
+"testbench.sv", 74: tav_top.u_sva.c_fixed, 28 attempts, 3 match
+"testbench.sv", 79: tav_top.u_sva.c_range, 28 attempts, 3 match
+"testbench.sv", 89: tav_top.u_sva.c_next, 28 attempts, 3 match
+"testbench.sv", 94: tav_top.u_sva.c_rose, 28 attempts, 3 match
+"testbench.sv", 99: tav_top.u_sva.c_fell, 28 attempts, 3 match
+
+# tav_ops_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_ops_test...
+"testbench.sv", 72: tav_top.u_sva.a_fixed: started at 35ns failed at 55ns
+	Offending 'ack'
+UVM_INFO testbench.sv(73) @ 55: reporter [TAV_OPS] a_fixed FAILED at 55
+"testbench.sv", 72: tav_top.u_sva.a_fixed: started at 105ns failed at 125ns
+	Offending 'ack'
+UVM_INFO testbench.sv(73) @ 125: reporter [TAV_OPS] a_fixed FAILED at 125
+"testbench.sv", 72: tav_top.u_sva.a_fixed: started at 175ns failed at 195ns
+	Offending 'ack'
+UVM_INFO testbench.sv(73) @ 195: reporter [TAV_OPS] a_fixed FAILED at 195
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 280: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 1 ##2      req |-> ##2 ack: failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 2 ##[1:3]  req |-> ##[1:3] ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 3 |->      ack |-> busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 4 |=>      ack |=> !busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 5 $rose    req |=> $rose(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 6 $fell    ack |=> $fell(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 7 a_fixed attempts: real (req high) / vacuous: 3 / 23
+UVM_INFO testbench.sv(147) @ 280: uvm_test_top [TAV_OPS] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 280: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_OPS]    11
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  280
+"testbench.sv", 84: tav_top.u_sva.c_overlap, 28 attempts, 3 match
+"testbench.sv", 74: tav_top.u_sva.c_fixed, 28 attempts, 0 match
+"testbench.sv", 79: tav_top.u_sva.c_range, 28 attempts, 3 match
+"testbench.sv", 89: tav_top.u_sva.c_next, 28 attempts, 3 match
+"testbench.sv", 94: tav_top.u_sva.c_rose, 28 attempts, 3 match
+"testbench.sv", 99: tav_top.u_sva.c_fell, 28 attempts, 3 match
+
+# tav_ops_uvm.sv, +BUG=2
+UVM_INFO @ 0: reporter [RNTST] Running test tav_ops_test...
+"testbench.sv", 72: tav_top.u_sva.a_fixed: started at 35ns failed at 55ns
+	Offending 'ack'
+UVM_INFO testbench.sv(73) @ 55: reporter [TAV_OPS] a_fixed FAILED at 55
+"testbench.sv", 77: tav_top.u_sva.a_range: started at 35ns failed at 65ns
+	Offending 'ack'
+UVM_INFO testbench.sv(78) @ 65: reporter [TAV_OPS] a_range FAILED at 65
+"testbench.sv", 72: tav_top.u_sva.a_fixed: started at 105ns failed at 125ns
+	Offending 'ack'
+UVM_INFO testbench.sv(73) @ 125: reporter [TAV_OPS] a_fixed FAILED at 125
+"testbench.sv", 77: tav_top.u_sva.a_range: started at 105ns failed at 135ns
+	Offending 'ack'
+UVM_INFO testbench.sv(78) @ 135: reporter [TAV_OPS] a_range FAILED at 135
+"testbench.sv", 72: tav_top.u_sva.a_fixed: started at 175ns failed at 195ns
+	Offending 'ack'
+UVM_INFO testbench.sv(73) @ 195: reporter [TAV_OPS] a_fixed FAILED at 195
+"testbench.sv", 77: tav_top.u_sva.a_range: started at 175ns failed at 205ns
+	Offending 'ack'
+UVM_INFO testbench.sv(78) @ 205: reporter [TAV_OPS] a_range FAILED at 205
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 280: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 1 ##2      req |-> ##2 ack: failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 2 ##[1:3]  req |-> ##[1:3] ack: failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 3 |->      ack |-> busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 4 |=>      ack |=> !busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 5 $rose    req |=> $rose(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 6 $fell    ack |=> $fell(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 7 a_fixed attempts: real (req high) / vacuous: 3 / 23
+UVM_INFO testbench.sv(147) @ 280: uvm_test_top [TAV_OPS] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 280: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   15
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_OPS]    14
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  280
+"testbench.sv", 84: tav_top.u_sva.c_overlap, 28 attempts, 3 match
+"testbench.sv", 74: tav_top.u_sva.c_fixed, 28 attempts, 0 match
+"testbench.sv", 79: tav_top.u_sva.c_range, 28 attempts, 0 match
+"testbench.sv", 89: tav_top.u_sva.c_next, 28 attempts, 3 match
+"testbench.sv", 94: tav_top.u_sva.c_rose, 28 attempts, 3 match
+"testbench.sv", 99: tav_top.u_sva.c_fell, 28 attempts, 3 match
+
+# tav_ops_uvm.sv, +BUG=3
+UVM_INFO @ 0: reporter [RNTST] Running test tav_ops_test...
+"testbench.sv", 97: tav_top.u_sva.a_fell: started at 55ns failed at 65ns
+	Offending '$fell(busy)'
+UVM_INFO testbench.sv(98) @ 65: reporter [TAV_OPS] a_fell FAILED at 65
+"testbench.sv", 87: tav_top.u_sva.a_next: started at 55ns failed at 65ns
+	Offending '(!busy)'
+UVM_INFO testbench.sv(88) @ 65: reporter [TAV_OPS] a_next FAILED at 65
+"testbench.sv", 97: tav_top.u_sva.a_fell: started at 125ns failed at 135ns
+	Offending '$fell(busy)'
+UVM_INFO testbench.sv(98) @ 135: reporter [TAV_OPS] a_fell FAILED at 135
+"testbench.sv", 87: tav_top.u_sva.a_next: started at 125ns failed at 135ns
+	Offending '(!busy)'
+UVM_INFO testbench.sv(88) @ 135: reporter [TAV_OPS] a_next FAILED at 135
+"testbench.sv", 97: tav_top.u_sva.a_fell: started at 195ns failed at 205ns
+	Offending '$fell(busy)'
+UVM_INFO testbench.sv(98) @ 205: reporter [TAV_OPS] a_fell FAILED at 205
+"testbench.sv", 87: tav_top.u_sva.a_next: started at 195ns failed at 205ns
+	Offending '(!busy)'
+UVM_INFO testbench.sv(88) @ 205: reporter [TAV_OPS] a_next FAILED at 205
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 280: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 1 ##2      req |-> ##2 ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 2 ##[1:3]  req |-> ##[1:3] ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 3 |->      ack |-> busy: failures / cover hits: 0 / 3
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 4 |=>      ack |=> !busy: failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 5 $rose    req |=> $rose(busy): failures / cover hits: 0 / 3
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 6 $fell    ack |=> $fell(busy): failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 7 a_fixed attempts: real (req high) / vacuous: 3 / 23
+UVM_INFO testbench.sv(147) @ 280: uvm_test_top [TAV_OPS] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 280: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   15
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_OPS]    14
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  280
+"testbench.sv", 84: tav_top.u_sva.c_overlap, 28 attempts, 3 match
+"testbench.sv", 74: tav_top.u_sva.c_fixed, 28 attempts, 3 match
+"testbench.sv", 79: tav_top.u_sva.c_range, 28 attempts, 3 match
+"testbench.sv", 89: tav_top.u_sva.c_next, 28 attempts, 0 match
+"testbench.sv", 94: tav_top.u_sva.c_rose, 28 attempts, 3 match
+"testbench.sv", 99: tav_top.u_sva.c_fell, 28 attempts, 0 match
+
+# tav_ops_uvm.sv, +BUG=4
+UVM_INFO @ 0: reporter [RNTST] Running test tav_ops_test...
+"testbench.sv", 82: tav_top.u_sva.a_overlap: started at 55ns failed at 55ns
+	Offending 'busy'
+UVM_INFO testbench.sv(83) @ 55: reporter [TAV_OPS] a_overlap FAILED at 55
+"testbench.sv", 97: tav_top.u_sva.a_fell: started at 55ns failed at 65ns
+	Offending '$fell(busy)'
+UVM_INFO testbench.sv(98) @ 65: reporter [TAV_OPS] a_fell FAILED at 65
+"testbench.sv", 82: tav_top.u_sva.a_overlap: started at 125ns failed at 125ns
+	Offending 'busy'
+UVM_INFO testbench.sv(83) @ 125: reporter [TAV_OPS] a_overlap FAILED at 125
+"testbench.sv", 97: tav_top.u_sva.a_fell: started at 125ns failed at 135ns
+	Offending '$fell(busy)'
+UVM_INFO testbench.sv(98) @ 135: reporter [TAV_OPS] a_fell FAILED at 135
+"testbench.sv", 82: tav_top.u_sva.a_overlap: started at 195ns failed at 195ns
+	Offending 'busy'
+UVM_INFO testbench.sv(83) @ 195: reporter [TAV_OPS] a_overlap FAILED at 195
+"testbench.sv", 97: tav_top.u_sva.a_fell: started at 195ns failed at 205ns
+	Offending '$fell(busy)'
+UVM_INFO testbench.sv(98) @ 205: reporter [TAV_OPS] a_fell FAILED at 205
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 280: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 1 ##2      req |-> ##2 ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 2 ##[1:3]  req |-> ##[1:3] ack: failures / cover hits: 0 / 3
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 3 |->      ack |-> busy: failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 4 |=>      ack |=> !busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 5 $rose    req |=> $rose(busy): failures / cover hits: 0 / 3
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 6 $fell    ack |=> $fell(busy): failures / cover hits: got 3 / 0, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 7 a_fixed attempts: real (req high) / vacuous: 3 / 23
+UVM_INFO testbench.sv(147) @ 280: uvm_test_top [TAV_OPS] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 280: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   15
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_OPS]    14
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  280
+"testbench.sv", 84: tav_top.u_sva.c_overlap, 28 attempts, 0 match
+"testbench.sv", 74: tav_top.u_sva.c_fixed, 28 attempts, 3 match
+"testbench.sv", 79: tav_top.u_sva.c_range, 28 attempts, 3 match
+"testbench.sv", 89: tav_top.u_sva.c_next, 28 attempts, 3 match
+"testbench.sv", 94: tav_top.u_sva.c_rose, 28 attempts, 3 match
+"testbench.sv", 99: tav_top.u_sva.c_fell, 28 attempts, 0 match
+
+# tav_ops_uvm.sv, +BUG=5
+UVM_INFO @ 0: reporter [RNTST] Running test tav_ops_test...
+"testbench.sv", 92: tav_top.u_sva.a_rose: started at 35ns failed at 45ns
+	Offending '$rose(busy)'
+UVM_INFO testbench.sv(93) @ 45: reporter [TAV_OPS] a_rose FAILED at 45
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 280: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 1 ##2      req |-> ##2 ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 2 ##[1:3]  req |-> ##[1:3] ack: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 3 |->      ack |-> busy: failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 4 |=>      ack |=> !busy: failures / cover hits: 0 / 3
+UVM_ERROR testbench.sv(128) @ 280: uvm_test_top [TAV_OPS] FAIL 5 $rose    req |=> $rose(busy): failures / cover hits: got 1 / 2, expected 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 6 $fell    ack |=> $fell(busy): failures / cover hits: 0 / 3
+UVM_INFO testbench.sv(124) @ 280: uvm_test_top [TAV_OPS] PASS 7 a_fixed attempts: real (req high) / vacuous: 3 / 23
+UVM_INFO testbench.sv(147) @ 280: uvm_test_top [TAV_OPS] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 280: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_OPS]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  280
+"testbench.sv", 84: tav_top.u_sva.c_overlap, 28 attempts, 3 match
+"testbench.sv", 74: tav_top.u_sva.c_fixed, 28 attempts, 3 match
+"testbench.sv", 79: tav_top.u_sva.c_range, 28 attempts, 3 match
+"testbench.sv", 89: tav_top.u_sva.c_next, 28 attempts, 3 match
+"testbench.sv", 94: tav_top.u_sva.c_rose, 28 attempts, 2 match
+"testbench.sv", 99: tav_top.u_sva.c_fell, 28 attempts, 3 match
