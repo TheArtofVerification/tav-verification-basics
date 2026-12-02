@@ -1,0 +1,171 @@
+# tav_env1_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 2 Dec 2026
+UVM_INFO testbench.sv(41) @ 0: reporter [TAV_ITEM] 
+----------------------------------------
+Name         Type           Size  Value 
+----------------------------------------
+it           tav_pipe_item  -     @336  
+  cf         integral       2     'h1   
+  data_in1   integral       16    'h8aa3
+  data_in2   integral       16    'h88f 
+  data_out1  integral       16    'h0   
+  data_out2  integral       16    'h0   
+  delay      integral       32    'd0   
+----------------------------------------
+
+UVM_INFO testbench.sv(41) @ 0: reporter [TAV_ITEM] 
+----------------------------------------
+Name         Type           Size  Value 
+----------------------------------------
+it           tav_pipe_item  -     @336  
+  cf         integral       2     'h0   
+  data_in1   integral       16    'h47d6
+  data_in2   integral       16    'h2797
+  data_out1  integral       16    'h0   
+  data_out2  integral       16    'h0   
+  delay      integral       32    'd5   
+----------------------------------------
+
+UVM_INFO testbench.sv(41) @ 0: reporter [TAV_ITEM] 
+----------------------------------------
+Name         Type           Size  Value 
+----------------------------------------
+it           tav_pipe_item  -     @336  
+  cf         integral       2     'h2   
+  data_in1   integral       16    'h6c01
+  data_in2   integral       16    'h9ede
+  data_out1  integral       16    'h0   
+  data_out2  integral       16    'h0   
+  delay      integral       32    'd2   
+----------------------------------------
+
+# tav_env1_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env1_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 105: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(351) @ 105: reporter [MISCMP] Miscompare for cp.data_in1: lhs = 'h9201 : rhs = 'h6dfe
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(382) @ 105: reporter [MISCMP] 1 Miscompare(s) for object it@415 vs. cp@419
+UVM_INFO testbench.sv(218) @ 105: uvm_test_top [TAV_ENV1] stress item: data_in1 was 16'hFFFF in 39 of 50
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 1 driver got its interface from uvm_config_db: yes
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 2 50 random items: randomize failures / cf = 11: 0 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 3 delay outside 0..5: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 4 copy compares equal / after a change: 1 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 5 items with a non-zero output field: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 6 factory type / 16'hFFFF in at least 25 of 50: tav_pipe_stress_item / yes
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 7 design through the interface: pass / swap / add-sub: 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(230) @ 105: uvm_test_top [TAV_ENV1] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 105: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     2
+[RNTST]     1
+[TAV_ENV1]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env1_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env1_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 105: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(351) @ 105: reporter [MISCMP] Miscompare for cp.data_in1: lhs = 'h9201 : rhs = 'h6dfe
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(382) @ 105: reporter [MISCMP] 1 Miscompare(s) for object it@415 vs. cp@419
+UVM_INFO testbench.sv(218) @ 105: uvm_test_top [TAV_ENV1] stress item: data_in1 was 16'hFFFF in 39 of 50
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 1 driver got its interface from uvm_config_db: yes
+UVM_ERROR testbench.sv(164) @ 105: uvm_test_top [TAV_ENV1] FAIL 2 50 random items: randomize failures / cf = 11: got 0 / 11, expected 0 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 3 delay outside 0..5: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 4 copy compares equal / after a change: 1 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 5 items with a non-zero output field: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 6 factory type / 16'hFFFF in at least 25 of 50: tav_pipe_stress_item / yes
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 7 design through the interface: pass / swap / add-sub: 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(230) @ 105: uvm_test_top [TAV_ENV1] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 105: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     2
+[RNTST]     1
+[TAV_ENV1]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env1_uvm.sv, +BUG=2
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env1_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 105: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(351) @ 105: reporter [MISCMP] Miscompare for cp.data_in1: lhs = 'h9201 : rhs = 'h6dfe
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(382) @ 105: reporter [MISCMP] 1 Miscompare(s) for object it@415 vs. cp@419
+UVM_INFO testbench.sv(218) @ 105: uvm_test_top [TAV_ENV1] stress item: data_in1 was 16'hFFFF in 39 of 50
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 1 driver got its interface from uvm_config_db: yes
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 2 50 random items: randomize failures / cf = 11: 0 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 3 delay outside 0..5: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 4 copy compares equal / after a change: 1 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 5 items with a non-zero output field: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 6 factory type / 16'hFFFF in at least 25 of 50: tav_pipe_stress_item / yes
+UVM_ERROR testbench.sv(164) @ 105: uvm_test_top [TAV_ENV1] FAIL 7 design through the interface: pass / swap / add-sub: got 1234 abcd / 1234 abcd / 1235 1233, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(230) @ 105: uvm_test_top [TAV_ENV1] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 105: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     2
+[RNTST]     1
+[TAV_ENV1]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env1_uvm.sv, +BUG=3
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env1_test...
+UVM_FATAL testbench.sv(131) @ 0: uvm_test_top.drv [TAV_NOVIF] no virtual interface set for uvm_test_top.drv.vif
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    2
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    1
+** Report counts by id
+[RNTST]     1
+[TAV_NOVIF]     1
+[UVM/RELNOTES]     1
+
+# tav_env1_uvm.sv, +BUG=4
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env1_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 105: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(351) @ 105: reporter [MISCMP] Miscompare for cp.data_in1: lhs = 'h9201 : rhs = 'h6dfe
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_comparer.svh(382) @ 105: reporter [MISCMP] 1 Miscompare(s) for object it@415 vs. cp@419
+UVM_INFO testbench.sv(218) @ 105: uvm_test_top [TAV_ENV1] stress item: data_in1 was 16'hFFFF in 0 of 50
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 1 driver got its interface from uvm_config_db: yes
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 2 50 random items: randomize failures / cf = 11: 0 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 3 delay outside 0..5: 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 4 copy compares equal / after a change: 1 / 0
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 5 items with a non-zero output field: 0
+UVM_ERROR testbench.sv(164) @ 105: uvm_test_top [TAV_ENV1] FAIL 6 factory type / 16'hFFFF in at least 25 of 50: got tav_pipe_stress_item / no, expected tav_pipe_stress_item / yes
+UVM_INFO testbench.sv(160) @ 105: uvm_test_top [TAV_ENV1] PASS 7 design through the interface: pass / swap / add-sub: 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(230) @ 105: uvm_test_top [TAV_ENV1] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 105: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     2
+[RNTST]     1
+[TAV_ENV1]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
