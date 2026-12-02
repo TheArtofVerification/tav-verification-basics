@@ -47,6 +47,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [How UVM Callbacks Work: Hooks, Order and exit_on](https://theartofverification.com/how-uvm-callbacks-work/) | [`bonus-how-uvm-callbacks-work`](bonus-how-uvm-callbacks-work/) |
 | [SystemVerilog Assertion Examples with Timing Diagrams](https://theartofverification.com/systemverilog-assertion-operators-examples/) | [`bonus-sva-operators-examples`](bonus-sva-operators-examples/) |
 | [SVA Examples Part 2: $stable, $past, disable iff and Repetition](https://theartofverification.com/sva-stable-past-repetition-examples/) | [`bonus-sva-part-2-examples`](bonus-sva-part-2-examples/) |
+| [Build a UVM Environment, Part 1: Design, Interface, Transaction and Driver](https://theartofverification.com/build-uvm-environment-part-1/) | [`bonus-uvm-environment`](bonus-uvm-environment/) |
 
 ## How to run any demo
 
