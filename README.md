@@ -45,6 +45,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [uvm_report_catcher: Demote a UVM_ERROR to a Warning](https://theartofverification.com/uvm-report-catcher-error-demoter/) | [`bonus-uvm-report-catcher`](bonus-uvm-report-catcher/) |
 | [UVM Callbacks vs Factory: When to Use Each](https://theartofverification.com/uvm-callbacks-vs-factory/) | [`bonus-uvm-callbacks-vs-factory`](bonus-uvm-callbacks-vs-factory/) |
 | [How UVM Callbacks Work: Hooks, Order and exit_on](https://theartofverification.com/how-uvm-callbacks-work/) | [`bonus-how-uvm-callbacks-work`](bonus-how-uvm-callbacks-work/) |
+| [SystemVerilog Assertion Examples with Timing Diagrams](https://theartofverification.com/systemverilog-assertion-operators-examples/) | [`bonus-sva-operators-examples`](bonus-sva-operators-examples/) |
 
 ## How to run any demo
 
