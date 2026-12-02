@@ -1,0 +1,107 @@
+# tav_cbw_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 2 Dec 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_cbw_test...
+UVM_INFO testbench.sv(48) @ 10: reporter [TAV_FLIP] flipped bit 0
+UVM_INFO testbench.sv(35) @ 10: uvm_test_top.drv [TAV_DRV] driving data=3b
+UVM_INFO testbench.sv(48) @ 20: reporter [TAV_FLIP] flipped bit 0
+UVM_INFO testbench.sv(35) @ 20: uvm_test_top.drv [TAV_DRV] driving data=5d
+UVM_INFO testbench.sv(48) @ 30: reporter [TAV_FLIP] flipped bit 0
+UVM_INFO testbench.sv(35) @ 30: uvm_test_top.drv [TAV_DRV] driving data=71
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 40: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 40: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_DRV]     3
+[TAV_FLIP]     3
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_cbw_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_cbw_test...
+UVM_INFO testbench.sv(98) @ 10: uvm_test_top.env.drv_b [TAV_DRV] driving data=10
+UVM_INFO testbench.sv(98) @ 10: uvm_test_top.env.drv_a [TAV_DRV] driving data=a1
+UVM_INFO testbench.sv(98) @ 20: uvm_test_top.env.drv_a [TAV_DRV] driving data=c1
+UVM_INFO testbench.sv(98) @ 20: uvm_test_top.env.drv_b [TAV_DRV] driving data=20
+UVM_INFO testbench.sv(98) @ 30: uvm_test_top.env.drv_b [TAV_DRV] driving data=30
+UVM_INFO testbench.sv(98) @ 30: uvm_test_top.env.drv_a [TAV_DRV] driving data=e0
+UVM_INFO testbench.sv(93) @ 40: uvm_test_top.env.drv_a [TAV_DRV] dropped data=aa
+UVM_INFO testbench.sv(98) @ 40: uvm_test_top.env.drv_b [TAV_DRV] driving data=aa
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 40: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_callback.svh(428) @ 40: reporter [UVM/CB/DISPLAY] Registered callbacks for instance uvm_test_top.env.drv_a of tav_drv
+---------------------------------------------------------------
+drop    uvm_test_top.env.drv_a on   ON
+shift   uvm_test_top.env.drv_a on   ON
+flip    uvm_test_top.env.drv_a on   OFF
+mark    uvm_test_top.env.drv_a on   ON
+
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 1 drv_b, no callbacks: sent: 10 20 30 aa
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 2 pre_send order on drv_a, item 1: shift flip mark
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 3 drv_a sent (flip off from 25 ns, aa dropped): a1 c1 e0
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 4 flip after callback_mode(0): 0
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 5 drv_a / drv_b items dropped: 1 / 0
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 6 exit_on: do_drop calls that reached tav_mark_cb: 3
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 7 enabled callbacks on drv_a (4 attached): 3
+UVM_INFO testbench.sv(256) @ 40: uvm_test_top [TAV_CBW] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 40: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   20
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CBW]     8
+[TAV_DRV]     8
+[TEST_DONE]     1
+[UVM/CB/DISPLAY]     1
+[UVM/RELNOTES]     1
+
+# tav_cbw_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_cbw_test...
+UVM_INFO testbench.sv(98) @ 10: uvm_test_top.env.drv_b [TAV_DRV] driving data=10
+UVM_INFO testbench.sv(98) @ 10: uvm_test_top.env.drv_a [TAV_DRV] driving data=22
+UVM_INFO testbench.sv(98) @ 20: uvm_test_top.env.drv_a [TAV_DRV] driving data=42
+UVM_INFO testbench.sv(98) @ 20: uvm_test_top.env.drv_b [TAV_DRV] driving data=20
+UVM_INFO testbench.sv(98) @ 30: uvm_test_top.env.drv_b [TAV_DRV] driving data=30
+UVM_INFO testbench.sv(98) @ 30: uvm_test_top.env.drv_a [TAV_DRV] driving data=60
+UVM_INFO testbench.sv(93) @ 40: uvm_test_top.env.drv_a [TAV_DRV] dropped data=aa
+UVM_INFO testbench.sv(98) @ 40: uvm_test_top.env.drv_b [TAV_DRV] driving data=aa
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 40: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_callback.svh(428) @ 40: reporter [UVM/CB/DISPLAY] Registered callbacks for instance uvm_test_top.env.drv_a of tav_drv
+---------------------------------------------------------------
+drop    uvm_test_top.env.drv_a on   ON
+flip    uvm_test_top.env.drv_a on   OFF
+mark    uvm_test_top.env.drv_a on   ON
+shift   uvm_test_top.env.drv_a on   ON
+
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 1 drv_b, no callbacks: sent: 10 20 30 aa
+UVM_ERROR testbench.sv(234) @ 40: uvm_test_top [TAV_CBW] FAIL 2 pre_send order on drv_a, item 1: got flip mark shift, expected shift flip mark
+UVM_ERROR testbench.sv(234) @ 40: uvm_test_top [TAV_CBW] FAIL 3 drv_a sent (flip off from 25 ns, aa dropped): got 22 42 60, expected a1 c1 e0
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 4 flip after callback_mode(0): 0
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 5 drv_a / drv_b items dropped: 1 / 0
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 6 exit_on: do_drop calls that reached tav_mark_cb: 3
+UVM_INFO testbench.sv(230) @ 40: uvm_test_top [TAV_CBW] PASS 7 enabled callbacks on drv_a (4 attached): 3
+UVM_INFO testbench.sv(256) @ 40: uvm_test_top [TAV_CBW] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 40: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   18
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CBW]     8
+[TAV_DRV]     8
+[TEST_DONE]     1
+[UVM/CB/DISPLAY]     1
+[UVM/RELNOTES]     1
