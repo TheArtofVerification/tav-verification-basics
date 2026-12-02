@@ -1,0 +1,124 @@
+# tav_catch_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 2 Dec 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_catch_test...
+UVM_WARNING testbench.sv(40) @ 10: uvm_test_top [TAV_ADDR] address 0x40 is out of range (known issue, reviewed)
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 10: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(46) @ 10: uvm_test_top [TAV_CATCH] UVM_ERROR count = 0, UVM_WARNING count = 1
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_catcher.svh(705) @ 10: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    1
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 10: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    5
+UVM_WARNING :    1
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ADDR]     1
+[TAV_CATCH]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+
+# tav_catch_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_catch_test...
+UVM_INFO testbench.sv(101) @ 10: uvm_test_top.env.agt_a [TAV_HELLO] hello 1
+UVM_INFO testbench.sv(101) @ 10: uvm_test_top.env.agt_b [TAV_HELLO] hello 1
+UVM_INFO testbench.sv(102) @ 20: uvm_test_top.env.agt_a [TAV_HELLO] hello 2
+UVM_INFO testbench.sv(102) @ 20: uvm_test_top.env.agt_b [TAV_HELLO] hello 2
+UVM_WARNING testbench.sv(153) @ 30: uvm_test_top [TAV_ADDR] [demoted] address 0x40 is out of range (known issue, reviewed)
+UVM_WARNING testbench.sv(154) @ 40: uvm_test_top [TAV_ADDR] address 0x3f is close to the limit
+UVM_INFO testbench.sv(158) @ 60: uvm_test_top [TAV_NOISY] polling status after delete
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 70: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 1 TAV_ADDR reports after the demoter: count / first severity: 2 / UVM_WARNING
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 2 demoted text: tagged
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 3 TAV_ADDR warning left alone: UVM_WARNING untagged
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 4 TAV_NOISY: caught by tav_drop / reached the log: 3 / 0
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 5 TAV_HELLO: seen by agt_b-only counter / reached the log: 2 / 4
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 6 UVM_ERROR / UVM_WARNING count: 0 / 2
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 7 after delete: tav_drop count / TAV_NOISY in log: 3 / 1
+UVM_INFO testbench.sv(202) @ 70: uvm_test_top [TAV_CATCH] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_catcher.svh(705) @ 70: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    1
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 70: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   17
+UVM_WARNING :    2
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ADDR]     2
+[TAV_CATCH]     8
+[TAV_HELLO]     4
+[TAV_NOISY]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+
+# tav_catch_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_catch_test...
+UVM_INFO testbench.sv(101) @ 10: uvm_test_top.env.agt_a [TAV_HELLO] hello 1
+UVM_INFO testbench.sv(101) @ 10: uvm_test_top.env.agt_b [TAV_HELLO] hello 1
+UVM_INFO testbench.sv(102) @ 20: uvm_test_top.env.agt_a [TAV_HELLO] hello 2
+UVM_INFO testbench.sv(102) @ 20: uvm_test_top.env.agt_b [TAV_HELLO] hello 2
+UVM_WARNING testbench.sv(154) @ 40: uvm_test_top [TAV_ADDR] address 0x3f is close to the limit
+UVM_INFO testbench.sv(158) @ 60: uvm_test_top [TAV_NOISY] polling status after delete
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 70: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR testbench.sv(169) @ 70: uvm_test_top [TAV_CATCH] FAIL 1 TAV_ADDR reports after the demoter: count / first severity: got 1 / UVM_WARNING, expected 2 / UVM_WARNING
+UVM_ERROR testbench.sv(169) @ 70: uvm_test_top [TAV_CATCH] FAIL 2 demoted text: got untagged, expected tagged
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 3 TAV_ADDR warning left alone: UVM_WARNING untagged
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 4 TAV_NOISY: caught by tav_drop / reached the log: 3 / 0
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 5 TAV_HELLO: seen by agt_b-only counter / reached the log: 2 / 4
+UVM_ERROR testbench.sv(169) @ 70: uvm_test_top [TAV_CATCH] FAIL 6 UVM_ERROR / UVM_WARNING count: got 0 / 1, expected 0 / 2
+UVM_INFO testbench.sv(165) @ 70: uvm_test_top [TAV_CATCH] PASS 7 after delete: tav_drop count / TAV_NOISY in log: 3 / 1
+UVM_INFO testbench.sv(202) @ 70: uvm_test_top [TAV_CATCH] Checks: 4 pass, 3 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_catcher.svh(705) @ 70: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    1
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    1
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 70: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    1
+UVM_ERROR :    3
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ADDR]     1
+[TAV_CATCH]     8
+[TAV_HELLO]     4
+[TAV_NOISY]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
