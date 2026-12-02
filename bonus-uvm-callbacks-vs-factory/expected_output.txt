@@ -1,0 +1,91 @@
+# tav_cbf_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 2 Dec 2026
+UVM_INFO @ 0: reporter [RNTST] Running test tav_cbf_test...
+UVM_INFO testbench.sv(31) @ 10: uvm_test_top.drv_cb [TAV_DRV] drove addr=11
+UVM_INFO testbench.sv(31) @ 10: uvm_test_top.drv_fac [TAV_DRV] drove addr=11
+UVM_INFO testbench.sv(31) @ 10: uvm_test_top.drv_plain [TAV_DRV] drove addr=10
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 20: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(83) @ 20: uvm_test_top [TAV_CBF] classes: drv_plain=tav_drv drv_cb=tav_drv drv_fac=tav_err_drv
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 20: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CBF]     1
+[TAV_DRV]     3
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_cbf_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_cbf_test...
+UVM_INFO testbench.sv(93) @ 10: uvm_test_top.env.drv_a [TAV_DRV] drove addr=11
+UVM_INFO testbench.sv(93) @ 10: uvm_test_top.env.drv_b [TAV_DRV] drove addr=20
+UVM_INFO testbench.sv(93) @ 10: uvm_test_top.env.drv_c [TAV_DRV] drove addr=31
+UVM_INFO testbench.sv(93) @ 20: uvm_test_top.env.drv_a [TAV_DRV] drove addr=13
+UVM_INFO testbench.sv(93) @ 20: uvm_test_top.env.drv_b [TAV_DRV] drove addr=23
+UVM_INFO testbench.sv(93) @ 20: uvm_test_top.env.drv_c [TAV_DRV] drove addr=33
+UVM_INFO testbench.sv(93) @ 30: uvm_test_top.env.drv_a [TAV_DRV] drove addr=15
+UVM_INFO testbench.sv(93) @ 30: uvm_test_top.env.drv_b [TAV_DRV] drove addr=24
+UVM_INFO testbench.sv(93) @ 30: uvm_test_top.env.drv_c [TAV_DRV] drove addr=35
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 40: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 1 callback on drv_a only: drv_a sent: 11 13 15
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 2 drv_a class after the callback: tav_drv
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 3 drv_c class after the factory override: tav_err_drv
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 4 factory override: drv_c sent: 31 33 35
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 5 callback on at 15 ns, off at 25 ns: drv_b sent: 20 23 24
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 6 type-wide counter (3 drivers, child included): 9
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 7 run-time override: drv_a item / item created after: tav_item / tav_item_err
+UVM_INFO testbench.sv(191) @ 40: uvm_test_top [TAV_CBF] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 40: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   20
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CBF]     8
+[TAV_DRV]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_cbf_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_cbf_test...
+UVM_INFO testbench.sv(93) @ 10: uvm_test_top.env.drv_a [TAV_DRV] drove addr=11
+UVM_INFO testbench.sv(93) @ 10: uvm_test_top.env.drv_b [TAV_DRV] drove addr=20
+UVM_INFO testbench.sv(93) @ 10: uvm_test_top.env.drv_c [TAV_DRV] drove addr=30
+UVM_INFO testbench.sv(93) @ 20: uvm_test_top.env.drv_a [TAV_DRV] drove addr=13
+UVM_INFO testbench.sv(93) @ 20: uvm_test_top.env.drv_b [TAV_DRV] drove addr=23
+UVM_INFO testbench.sv(93) @ 20: uvm_test_top.env.drv_c [TAV_DRV] drove addr=32
+UVM_INFO testbench.sv(93) @ 30: uvm_test_top.env.drv_a [TAV_DRV] drove addr=15
+UVM_INFO testbench.sv(93) @ 30: uvm_test_top.env.drv_b [TAV_DRV] drove addr=24
+UVM_INFO testbench.sv(93) @ 30: uvm_test_top.env.drv_c [TAV_DRV] drove addr=34
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 40: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 1 callback on drv_a only: drv_a sent: 11 13 15
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 2 drv_a class after the callback: tav_drv
+UVM_ERROR testbench.sv(177) @ 40: uvm_test_top [TAV_CBF] FAIL 3 drv_c class after the factory override: got tav_drv, expected tav_err_drv
+UVM_ERROR testbench.sv(177) @ 40: uvm_test_top [TAV_CBF] FAIL 4 factory override: drv_c sent: got 30 32 34, expected 31 33 35
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 5 callback on at 15 ns, off at 25 ns: drv_b sent: 20 23 24
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 6 type-wide counter (3 drivers, child included): 9
+UVM_INFO testbench.sv(173) @ 40: uvm_test_top [TAV_CBF] PASS 7 run-time override: drv_a item / item created after: tav_item / tav_item_err
+UVM_INFO testbench.sv(191) @ 40: uvm_test_top [TAV_CBF] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 40: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   18
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CBF]     8
+[TAV_DRV]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
