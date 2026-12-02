@@ -43,6 +43,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [SystemVerilog Assertions: What They Are and Why They Pay Off](https://theartofverification.com/systemverilog-assertions-advantages/) | [`bonus-systemverilog-assertions`](bonus-systemverilog-assertions/) |
 | [UVM vs SystemVerilog: The Real Advantages, Shown in Code](https://theartofverification.com/uvm-vs-systemverilog-advantages/) | [`bonus-uvm-vs-systemverilog`](bonus-uvm-vs-systemverilog/) |
 | [uvm_report_catcher: Demote a UVM_ERROR to a Warning](https://theartofverification.com/uvm-report-catcher-error-demoter/) | [`bonus-uvm-report-catcher`](bonus-uvm-report-catcher/) |
+| [UVM Callbacks vs Factory: When to Use Each](https://theartofverification.com/uvm-callbacks-vs-factory/) | [`bonus-uvm-callbacks-vs-factory`](bonus-uvm-callbacks-vs-factory/) |
 
 ## How to run any demo
 
