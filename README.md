@@ -46,6 +46,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [UVM Callbacks vs Factory: When to Use Each](https://theartofverification.com/uvm-callbacks-vs-factory/) | [`bonus-uvm-callbacks-vs-factory`](bonus-uvm-callbacks-vs-factory/) |
 | [How UVM Callbacks Work: Hooks, Order and exit_on](https://theartofverification.com/how-uvm-callbacks-work/) | [`bonus-how-uvm-callbacks-work`](bonus-how-uvm-callbacks-work/) |
 | [SystemVerilog Assertion Examples with Timing Diagrams](https://theartofverification.com/systemverilog-assertion-operators-examples/) | [`bonus-sva-operators-examples`](bonus-sva-operators-examples/) |
+| [SVA Examples Part 2: $stable, $past, disable iff and Repetition](https://theartofverification.com/sva-stable-past-repetition-examples/) | [`bonus-sva-part-2-examples`](bonus-sva-part-2-examples/) |
 
 ## How to run any demo
 
