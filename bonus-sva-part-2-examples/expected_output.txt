@@ -1,0 +1,296 @@
+# tav_sva2_simple.sv: Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 2 Dec 2026
+"testbench.sv", 16: tav_top.a_hold: started at 55ns failed at 65ns
+	Offending '$stable(data)'
+UVM_INFO testbench.sv(17) @ 65: reporter [TAV_SVA2] a_hold FAILED at 65: data went 20 -> 21 while waiting
+$finish called from file "testbench.sv", line 29.
+$finish at simulation time                   90
+
+# tav_sva2_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 1 $stable  (valid && !ready) |=> $stable(data): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 2 $past    ready |-> $past(go, 3): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 3 disable iff  go |-> ##4 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 4 [*3]     go |=> busy[*3] ##1 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 5 [->2]    go |=> beat[->2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 6 [=2]     go |=> beat[=2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 5, past 2, done 2, busy 2, goto 2, nonc 2
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 7 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]     9
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 2 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 5 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 2 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 2 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 2 match
+
+# tav_sva2_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+"testbench.sv", 62: tav_top.u_sva.a_hold: started at 45ns failed at 55ns
+	Offending '$stable(data)'
+UVM_INFO testbench.sv(63) @ 55: reporter [TAV_SVA2] a_hold FAILED at 55: data a5 -> a6
+"testbench.sv", 62: tav_top.u_sva.a_hold: started at 145ns failed at 155ns
+	Offending '$stable(data)'
+UVM_INFO testbench.sv(63) @ 155: reporter [TAV_SVA2] a_hold FAILED at 155: data a5 -> a6
+"testbench.sv", 62: tav_top.u_sva.a_hold: started at 245ns failed at 255ns
+	Offending '$stable(data)'
+UVM_INFO testbench.sv(63) @ 255: reporter [TAV_SVA2] a_hold FAILED at 255: data a5 -> a6
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 1 $stable  (valid && !ready) |=> $stable(data): failures: got 3, expected 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 2 $past    ready |-> $past(go, 3): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 3 disable iff  go |-> ##4 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 4 [*3]     go |=> busy[*3] ##1 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 5 [->2]    go |=> beat[->2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 6 [=2]     go |=> beat[=2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 2, past 2, done 2, busy 2, goto 2, nonc 2
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]    12
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 2 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 2 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 2 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 2 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 2 match
+
+# tav_sva2_uvm.sv, +BUG=2
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+"testbench.sv", 67: tav_top.u_sva.a_past: started at 55ns failed at 55ns
+	Offending '$past(go, 3)'
+UVM_INFO testbench.sv(68) @ 55: reporter [TAV_SVA2] a_past FAILED at 55: no go 3 edges earlier
+"testbench.sv", 67: tav_top.u_sva.a_past: started at 155ns failed at 155ns
+	Offending '$past(go, 3)'
+UVM_INFO testbench.sv(68) @ 155: reporter [TAV_SVA2] a_past FAILED at 155: no go 3 edges earlier
+"testbench.sv", 67: tav_top.u_sva.a_past: started at 255ns failed at 255ns
+	Offending '$past(go, 3)'
+UVM_INFO testbench.sv(68) @ 255: reporter [TAV_SVA2] a_past FAILED at 255: no go 3 edges earlier
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 1 $stable  (valid && !ready) |=> $stable(data): failures: 0
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 2 $past    ready |-> $past(go, 3): failures: got 3, expected 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 3 disable iff  go |-> ##4 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 4 [*3]     go |=> busy[*3] ##1 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 5 [->2]    go |=> beat[->2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 6 [=2]     go |=> beat[=2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 3, past 0, done 2, busy 2, goto 2, nonc 2
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]    12
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 0 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 3 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 2 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 2 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 2 match
+
+# tav_sva2_uvm.sv, +BUG=3
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+"testbench.sv", 72: tav_top.u_sva.a_done: started at 135ns failed at 175ns
+	Offending 'done'
+UVM_INFO testbench.sv(73) @ 175: reporter [TAV_SVA2] a_done FAILED at 175
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 1 $stable  (valid && !ready) |=> $stable(data): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 2 $past    ready |-> $past(go, 3): failures: 0
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 3 disable iff  go |-> ##4 done: failures: got 1, expected 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 4 [*3]     go |=> busy[*3] ##1 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 5 [->2]    go |=> beat[->2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 6 [=2]     go |=> beat[=2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 5, past 2, done 2, busy 2, goto 2, nonc 2
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]    10
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 2 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 5 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 2 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 2 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 2 match
+
+# tav_sva2_uvm.sv, +BUG=4
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+"testbench.sv", 77: tav_top.u_sva.a_busy: started at 35ns failed at 65ns
+	Offending 'busy'
+UVM_INFO testbench.sv(78) @ 65: reporter [TAV_SVA2] a_busy FAILED at 65
+"testbench.sv", 77: tav_top.u_sva.a_busy: started at 235ns failed at 265ns
+	Offending 'busy'
+UVM_INFO testbench.sv(78) @ 265: reporter [TAV_SVA2] a_busy FAILED at 265
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 1 $stable  (valid && !ready) |=> $stable(data): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 2 $past    ready |-> $past(go, 3): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 3 disable iff  go |-> ##4 done: failures: 0
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 4 [*3]     go |=> busy[*3] ##1 done: failures: got 2, expected 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 5 [->2]    go |=> beat[->2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 6 [=2]     go |=> beat[=2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 5, past 2, done 2, busy 0, goto 2, nonc 2
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]    11
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 2 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 5 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 0 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 2 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 2 match
+
+# tav_sva2_uvm.sv, +BUG=5
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+"testbench.sv", 82: tav_top.u_sva.a_goto: started at 35ns failed at 85ns
+	Offending 'last'
+UVM_INFO testbench.sv(83) @ 85: reporter [TAV_SVA2] a_goto FAILED at 85
+"testbench.sv", 82: tav_top.u_sva.a_goto: started at 235ns failed at 285ns
+	Offending 'last'
+UVM_INFO testbench.sv(83) @ 285: reporter [TAV_SVA2] a_goto FAILED at 285
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 1 $stable  (valid && !ready) |=> $stable(data): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 2 $past    ready |-> $past(go, 3): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 3 disable iff  go |-> ##4 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 4 [*3]     go |=> busy[*3] ##1 done: failures: 0
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 5 [->2]    go |=> beat[->2] ##1 last: failures: got 2, expected 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 6 [=2]     go |=> beat[=2] ##1 last: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 5, past 2, done 2, busy 2, goto 0, nonc 2
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 6 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]    11
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 2 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 5 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 2 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 0 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 2 match
+
+# tav_sva2_uvm.sv, +BUG=6
+UVM_INFO @ 0: reporter [RNTST] Running test tav_sva2_test...
+"testbench.sv", 82: tav_top.u_sva.a_goto: started at 35ns failed at 85ns
+	Offending 'last'
+UVM_INFO testbench.sv(83) @ 85: reporter [TAV_SVA2] a_goto FAILED at 85
+"testbench.sv", 87: tav_top.u_sva.a_nonc: started at 35ns failed at 85ns
+	Offending 'last'
+UVM_INFO testbench.sv(88) @ 85: reporter [TAV_SVA2] a_nonc FAILED at 85
+"testbench.sv", 82: tav_top.u_sva.a_goto: started at 235ns failed at 285ns
+	Offending 'last'
+UVM_INFO testbench.sv(83) @ 285: reporter [TAV_SVA2] a_goto FAILED at 285
+"testbench.sv", 87: tav_top.u_sva.a_nonc: started at 235ns failed at 285ns
+	Offending 'last'
+UVM_INFO testbench.sv(88) @ 285: reporter [TAV_SVA2] a_nonc FAILED at 285
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 340: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 1 $stable  (valid && !ready) |=> $stable(data): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 2 $past    ready |-> $past(go, 3): failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 3 disable iff  go |-> ##4 done: failures: 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 4 [*3]     go |=> busy[*3] ##1 done: failures: 0
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 5 [->2]    go |=> beat[->2] ##1 last: failures: got 2, expected 0
+UVM_ERROR testbench.sv(118) @ 340: uvm_test_top [TAV_SVA2] FAIL 6 [=2]     go |=> beat[=2] ##1 last: failures: got 2, expected 0
+UVM_INFO testbench.sv(114) @ 340: uvm_test_top [TAV_SVA2] PASS 7 transactions started / completed (one cut by reset): 3 / 2
+UVM_INFO testbench.sv(131) @ 340: uvm_test_top [TAV_SVA2] cover hits: hold 5, past 2, done 2, busy 2, goto 0, nonc 0
+UVM_INFO testbench.sv(133) @ 340: uvm_test_top [TAV_SVA2] Checks: 5 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 340: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   14
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SVA2]    13
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh", line 532.
+$finish at simulation time                  340
+"testbench.sv", 69: tav_top.u_sva.c_past, 34 attempts, 2 match
+"testbench.sv", 64: tav_top.u_sva.c_hold, 34 attempts, 5 match
+"testbench.sv", 74: tav_top.u_sva.c_done, 34 attempts, 2 match
+"testbench.sv", 79: tav_top.u_sva.c_busy, 34 attempts, 2 match
+"testbench.sv", 84: tav_top.u_sva.c_goto, 34 attempts, 0 match
+"testbench.sv", 89: tav_top.u_sva.c_nonc, 34 attempts, 0 match
