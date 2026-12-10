@@ -5,7 +5,7 @@ One design (`tav_pipe`), one bench that grows part by part. Each part runs on Sy
 | Part | Post | Files | Adds |
 |---|---|---|---|
 | 1 | https://theartofverification.com/build-uvm-environment-part-1/ | `tav_env1_simple.sv`, `tav_env1_uvm.sv`, `expected_output_part1.txt` | design, interface, transaction, driver skeleton |
-| 2 | coming next | | driver run_phase, sequencer, sequences |
+| 2 | https://theartofverification.com/build-uvm-environment-part-2/ | `tav_env2_simple.sv`, `tav_env2_uvm.sv`, `tav_env2_rsp.sv`, `expected_output_part2.txt`, `expected_output_rsp.txt` | driver run_phase, sequencer, sequences |
 | 3 | | | monitor, agent, scoreboard, env |
 | 4 | | | test, config_db wiring, regression |
 
@@ -36,3 +36,29 @@ One design (`tav_pipe`), one bench that grows part by part. Each part runs on Sy
 ## Run it
 
 Paste a file into testbench.sv on [EDA Playground](https://www.edaplayground.com/), leave design.sv empty, pick Synopsys VCS with UVM 1.2 and set the top module to `tav_top`.
+
+## Part 2 checks
+
+| Check | What it tests | Result on VCS |
+|---|---|---|
+| 1 | driver port connections | `1` |
+| 2 | items driven by the one-item sequence | `1` |
+| 3 | random sequence: items / wrong results | `20 / 0` |
+| 4 | directed: pass / swap / add-sub | `1234 abcd / abcd 1234 / 1235 1233` |
+| 5 | idle cycles before the `delay = 3` item | `3` |
+| 6 | `get_next_item` calls / `item_done` calls | `24 / 24` |
+
+| Option | Planted bug | Result |
+|---|---|---|
+| (none) | | 6 pass, 0 fail (ends at 1385 ns) |
+| `+BUG=1` | driver never calls `item_done` | 99 `Get_next_item called twice` errors, `PH_TIMEOUT` at 5000 ns |
+| `+BUG=2` | driver port never connected | VCS `Error-[NOA] Null object access` at 0 ns |
+| `+BUG=3` | driver reads outputs one clock early | checks 3 and 4 fail (20 of 20 wrong) |
+| `+BUG=4` | no objection | run phase ends at 0 ns, 5 checks fail |
+
+## Part 2, put_response version (`tav_env2_rsp.sv`)
+
+| Option | Result on VCS |
+|---|---|
+| (none) | 7 pass, 0 fail (check 7: driver never wrote into `req`) |
+| `+BUG=1` (`set_id_info` forgotten) | `UVM_FATAL [SQRPUT] Driver put a response with null sequence_id` at 65 ns |

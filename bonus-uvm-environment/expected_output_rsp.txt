@@ -1,0 +1,15 @@
+# tav_env2_rsp.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_rsp_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1385: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 1 driver port connections: 1
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 2 items driven by the one-item sequence: 1
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 3 random sequence: items / wrong results: 20 / 0
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 4 directed: pass / swap / add-sub: 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 5 idle cycles before the delay = 3 item: 3
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 6 get_next_item calls / item_done calls: 24 / 24
+UVM_INFO testbench.sv(267) @ 1385: uvm_test_top [TAV_RSP] PASS 7 random items whose req was written by the driver: 0
+UVM_INFO testbench.sv(287) @ 1385: uvm_test_top [TAV_RSP] Checks: 7 pass, 0 fail
+
+# tav_env2_rsp.sv, +BUG=1 (set_id_info forgotten)
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_rsp_test...
+UVM_FATAL @ 65: uvm_test_top.sqr [SQRPUT] Driver put a response with null sequence_id

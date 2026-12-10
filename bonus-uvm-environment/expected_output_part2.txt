@@ -1,0 +1,150 @@
+# tav_env2_simple.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_msg_test...
+UVM_INFO testbench.sv(31) @ 0: uvm_test_top.sqr@@seq [TAV_SEQ] sending data = 37
+UVM_INFO testbench.sv(48) @ 10: uvm_test_top.drv [TAV_DRV] drove data = 37
+UVM_INFO testbench.sv(33) @ 10: uvm_test_top.sqr@@seq [TAV_SEQ] driver said done
+UVM_INFO testbench.sv(31) @ 10: uvm_test_top.sqr@@seq [TAV_SEQ] sending data = 139
+UVM_INFO testbench.sv(48) @ 20: uvm_test_top.drv [TAV_DRV] drove data = 139
+UVM_INFO testbench.sv(33) @ 20: uvm_test_top.sqr@@seq [TAV_SEQ] driver said done
+UVM_INFO testbench.sv(31) @ 20: uvm_test_top.sqr@@seq [TAV_SEQ] sending data = 47
+UVM_INFO testbench.sv(48) @ 30: uvm_test_top.drv [TAV_DRV] drove data = 47
+UVM_INFO testbench.sv(33) @ 30: uvm_test_top.sqr@@seq [TAV_SEQ] driver said done
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 30: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 30: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_DRV]     3
+[TAV_SEQ]     6
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env2_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1385: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(265) @ 1385: uvm_test_top [TAV_ENV2] PASS 1 driver port connections: 1
+UVM_INFO testbench.sv(265) @ 1385: uvm_test_top [TAV_ENV2] PASS 2 items driven by the one-item sequence: 1
+UVM_INFO testbench.sv(265) @ 1385: uvm_test_top [TAV_ENV2] PASS 3 random sequence: items / wrong results: 20 / 0
+UVM_INFO testbench.sv(265) @ 1385: uvm_test_top [TAV_ENV2] PASS 4 directed: pass / swap / add-sub: 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(265) @ 1385: uvm_test_top [TAV_ENV2] PASS 5 idle cycles before the delay = 3 item: 3
+UVM_INFO testbench.sv(265) @ 1385: uvm_test_top [TAV_ENV2] PASS 6 get_next_item calls / item_done calls: 24 / 24
+UVM_INFO testbench.sv(284) @ 1385: uvm_test_top [TAV_ENV2] Checks: 6 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1385: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   10
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV2]     7
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env2_uvm.sv, +BUG=1 (99 identical UVM_ERROR lines shortened)
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_test...
+UVM_ERROR @ 65: uvm_test_top.sqr [uvm_test_top.sqr] Get_next_item called twice without item_done or get in between
+UVM_ERROR @ 115: uvm_test_top.sqr [uvm_test_top.sqr] Get_next_item called twice without item_done or get in between
+UVM_ERROR @ 165: uvm_test_top.sqr [uvm_test_top.sqr] Get_next_item called twice without item_done or get in between
+... (the same error every 50 ns, 99 in total) ...
+UVM_ERROR @ 4915: uvm_test_top.sqr [uvm_test_top.sqr] Get_next_item called twice without item_done or get in between
+UVM_ERROR @ 4965: uvm_test_top.sqr [uvm_test_top.sqr] Get_next_item called twice without item_done or get in between
+UVM_FATAL /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_phase.svh(1512) @ 5000: reporter [PH_TIMEOUT] Explicit timeout of 5000 hit, indicating a probable testbench issue
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 5000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    2
+UVM_WARNING :    0
+UVM_ERROR :   99
+UVM_FATAL :    1
+** Report counts by id
+[PH_TIMEOUT]     1
+[RNTST]     1
+[UVM/RELNOTES]     1
+[uvm_test_top.sqr]    99
+
+# tav_env2_uvm.sv, +BUG=2
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_test...
+
+Error-[NOA] Null object access
+/apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/tlm1/uvm_sqr_connections.svh, 45
+  The object at dereference depth 1 is being used before it was 
+  constructed/allocated.
+  Please make sure that the object is allocated before using it. 
+  
+  #0 in 
+  \uvm_seq_item_pull_port#($unit::tav_pipe_item,$unit::tav_pipe_item)::get_next_item
+  at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/tlm1/uvm_sqr_connections.svh:45
+  #1 in \tav_pipe_driver::run_phase  at testbench.sv:126
+  #2 in \uvm_run_phase::exec_task  at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_common_phases.svh:269
+  #3 in \uvm_task_phase::execute  at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_task_phase.svh:152
+  #4 in \uvm_phase::execute_phase  at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_phase.svh:1414
+  #5 in \uvm_phase::m_run_phases  at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_phase.svh:2219
+  #6 in \uvm_root::run_test  at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh:518
+  #7 in run_test at 
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_globals.svh:49
+  #8 in tav_top at testbench.sv:300
+
+# tav_env2_uvm.sv, +BUG=3
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_test...
+UVM_INFO testbench.sv(188) @ 105: uvm_test_top.sqr@@s2 [TAV_SEQ] cf=1 610f de3e -> got 1049 1fcf, expected de3e 610f
+UVM_INFO testbench.sv(188) @ 165: uvm_test_top.sqr@@s2 [TAV_SEQ] cf=2 9ec3 d8c7 -> got de3e 610f, expected 778a c5fc
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1145: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(265) @ 1145: uvm_test_top [TAV_ENV2] PASS 1 driver port connections: 1
+UVM_INFO testbench.sv(265) @ 1145: uvm_test_top [TAV_ENV2] PASS 2 items driven by the one-item sequence: 1
+UVM_ERROR testbench.sv(269) @ 1145: uvm_test_top [TAV_ENV2] FAIL 3 random sequence: items / wrong results: got 20 / 20, expected 20 / 0
+UVM_ERROR testbench.sv(269) @ 1145: uvm_test_top [TAV_ENV2] FAIL 4 directed: pass / swap / add-sub: got ed20 12e2 / 1234 abcd / abcd 1234, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(265) @ 1145: uvm_test_top [TAV_ENV2] PASS 5 idle cycles before the delay = 3 item: 3
+UVM_INFO testbench.sv(265) @ 1145: uvm_test_top [TAV_ENV2] PASS 6 get_next_item calls / item_done calls: 24 / 24
+UVM_INFO testbench.sv(284) @ 1145: uvm_test_top [TAV_ENV2] Checks: 4 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1145: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   10
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV2]     7
+[TAV_SEQ]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env2_uvm.sv, +BUG=4
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env2_test...
+UVM_INFO testbench.sv(265) @ 0: uvm_test_top [TAV_ENV2] PASS 1 driver port connections: 1
+UVM_ERROR testbench.sv(269) @ 0: uvm_test_top [TAV_ENV2] FAIL 2 items driven by the one-item sequence: got 0, expected 1
+UVM_ERROR testbench.sv(269) @ 0: uvm_test_top [TAV_ENV2] FAIL 3 random sequence: items / wrong results: got 0 / 0, expected 20 / 0
+UVM_ERROR testbench.sv(269) @ 0: uvm_test_top [TAV_ENV2] FAIL 4 directed: pass / swap / add-sub: got , expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_ERROR testbench.sv(269) @ 0: uvm_test_top [TAV_ENV2] FAIL 5 idle cycles before the delay = 3 item: got -, expected 3
+UVM_ERROR testbench.sv(269) @ 0: uvm_test_top [TAV_ENV2] FAIL 6 get_next_item calls / item_done calls: got 0 / 0, expected 24 / 24
+UVM_INFO testbench.sv(284) @ 0: uvm_test_top [TAV_ENV2] Checks: 1 pass, 5 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    5
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV2]     7
+[UVM/RELNOTES]     1
