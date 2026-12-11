@@ -7,7 +7,7 @@ One design (`tav_pipe`), one bench that grows part by part. Each part runs on Sy
 | 1 | https://theartofverification.com/build-uvm-environment-part-1/ | `tav_env1_simple.sv`, `tav_env1_uvm.sv`, `expected_output_part1.txt` | design, interface, transaction, driver skeleton |
 | 2 | https://theartofverification.com/build-uvm-environment-part-2/ | `tav_env2_simple.sv`, `tav_env2_uvm.sv`, `tav_env2_rsp.sv`, `expected_output_part2.txt`, `expected_output_rsp.txt` | driver run_phase, sequencer, sequences |
 | 3 | https://theartofverification.com/build-uvm-environment-part-3/ | `tav_env3_simple.sv`, `tav_env3_uvm.sv`, `expected_output_part3.txt` | monitor, agent, scoreboard, env |
-| 4 | | | test, config_db wiring, regression |
+| 4 | https://theartofverification.com/build-uvm-environment-part-4/ | `tav_env4_simple.sv`, `tav_env4_uvm.sv`, `expected_output_part4.txt` | package, coverage, base test, three tests, config_db wiring |
 
 ## The design
 
@@ -82,3 +82,20 @@ Paste a file into testbench.sv on [EDA Playground](https://www.edaplayground.com
 | `+BUG=3` | design computes d2 - d1 on add/sub | 8 of 23 mismatches, all `cf=2` |
 | `+BUG=4` | monitor reuses one item object | compares 23 / 0 pass, the kept items all read `1235 1233` |
 | `+BUG=5` | no drain time | run ends at 1045 ns, monitors see 22 of 23 items |
+
+## Part 4 checks
+
+Pick the test with `+UVM_TESTNAME` (no option runs `tav_base_test`).
+
+| Test | Sequence / items | Driven / compared / mismatches | cf coverage | data_in1 / data_in2 coverage | Ends at |
+|---|---|---|---|---|---|
+| `tav_base_test` | `tav_pipe_rand_seq / 20` | `20 / 20 / 0` | `100.00` | `33.33 / 33.33` | 855 ns |
+| `tav_long_test` | `tav_pipe_rand_seq / 50` | `50 / 50 / 0` | `100.00` | `33.33 / 33.33` | 2305 ns |
+| `tav_corner_test` | `tav_pipe_corner_seq / 30` | `30 / 30 / 0` | `100.00` | `100.00 / 100.00` | 1405 ns |
+
+| Option | Planted bug | Result |
+|---|---|---|
+| `+BUG=1` | `tav_top` sets the interface without the wildcard | `UVM_FATAL [TAV_NOVIF]` for `uvm_test_top.env.agt.drv` at 0 ns |
+| `+UVM_TESTNAME=tav_long_test +BUG=2` | config field spelled `n_item` | sequence uses its default: 20 items, checks 1 and 2 fail |
+| `+UVM_TESTNAME=tav_long_test +BUG=3` | `super.build_phase()` forgotten | VCS `Error-[NOA] Null object access` in `end_of_elaboration_phase` |
+| `+UVM_TESTNAME=tav_corner_test +BUG=4` | override set after the sequence was created | still `tav_pipe_rand_seq`, corner coverage 33.33 / 33.33 |

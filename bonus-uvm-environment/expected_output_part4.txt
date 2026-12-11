@@ -1,0 +1,212 @@
+# tav_env4_simple.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_hello_test...
+UVM_INFO testbench.sv(23) @ 10: uvm_test_top [TAV_TEST] tav_hello_test says hello
+UVM_INFO testbench.sv(23) @ 20: uvm_test_top [TAV_TEST] tav_hello_test says hello
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 20: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 20: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    5
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_TEST]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_simple.sv, +UVM_TESTNAME=tav_loud_test
+UVM_INFO @ 0: reporter [RNTST] Running test tav_loud_test...
+UVM_INFO testbench.sv(23) @ 10: uvm_test_top [TAV_TEST] tav_loud_test says HELLO
+UVM_INFO testbench.sv(23) @ 20: uvm_test_top [TAV_TEST] tav_loud_test says HELLO
+UVM_INFO testbench.sv(23) @ 30: uvm_test_top [TAV_TEST] tav_loud_test says HELLO
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 30: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 30: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    6
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_TEST]     3
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_uvm.sv, no options (tav_base_test)
+UVM_INFO @ 0: reporter [RNTST] Running test tav_base_test...
+UVM_INFO testbench.sv(358) @ 0: uvm_test_top [TAV_TEST] running tav_base_test with sequence class tav_pipe_rand_seq
+UVM_INFO testbench.sv(307) @ 0: uvm_test_top.env.agt.sqr@@seq [TAV_SEQ] no n_items set for uvm_test_top.env.agt.sqr, using 20
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 855: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(243) @ 855: uvm_test_top.env.sb [TAV_SB] compared 20 items, 0 mismatches
+UVM_INFO testbench.sv(371) @ 855: uvm_test_top [TAV_TEST] PASS 1 sequence class / items in the sequence: tav_pipe_rand_seq / 20
+UVM_INFO testbench.sv(371) @ 855: uvm_test_top [TAV_TEST] PASS 2 driven / compared / mismatches: 20 / 20 / 0
+UVM_INFO testbench.sv(371) @ 855: uvm_test_top [TAV_TEST] PASS 3 cf coverage: 100.00
+UVM_INFO testbench.sv(391) @ 855: uvm_test_top [TAV_TEST] coverage: data_in1 33.33%, data_in2 33.33%, cf x data_in1 33.33%, whole group 50.00%
+UVM_INFO testbench.sv(393) @ 855: uvm_test_top [TAV_TEST] tav_base_test checks: 3 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 855: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SB]     1
+[TAV_SEQ]     1
+[TAV_TEST]     6
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_uvm.sv, +UVM_TESTNAME=tav_long_test
+UVM_INFO @ 0: reporter [RNTST] Running test tav_long_test...
+UVM_INFO testbench.sv(358) @ 0: uvm_test_top [TAV_TEST] running tav_long_test with sequence class tav_pipe_rand_seq
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 2305: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(243) @ 2305: uvm_test_top.env.sb [TAV_SB] compared 50 items, 0 mismatches
+UVM_INFO testbench.sv(371) @ 2305: uvm_test_top [TAV_TEST] PASS 1 sequence class / items in the sequence: tav_pipe_rand_seq / 50
+UVM_INFO testbench.sv(371) @ 2305: uvm_test_top [TAV_TEST] PASS 2 driven / compared / mismatches: 50 / 50 / 0
+UVM_INFO testbench.sv(371) @ 2305: uvm_test_top [TAV_TEST] PASS 3 cf coverage: 100.00
+UVM_INFO testbench.sv(391) @ 2305: uvm_test_top [TAV_TEST] coverage: data_in1 33.33%, data_in2 33.33%, cf x data_in1 33.33%, whole group 50.00%
+UVM_INFO testbench.sv(393) @ 2305: uvm_test_top [TAV_TEST] tav_long_test checks: 3 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 2305: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   10
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SB]     1
+[TAV_TEST]     6
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_uvm.sv, +UVM_TESTNAME=tav_corner_test
+UVM_INFO @ 0: reporter [RNTST] Running test tav_corner_test...
+UVM_INFO testbench.sv(358) @ 0: uvm_test_top [TAV_TEST] running tav_corner_test with sequence class tav_pipe_corner_seq
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1405: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(243) @ 1405: uvm_test_top.env.sb [TAV_SB] compared 30 items, 0 mismatches
+UVM_INFO testbench.sv(371) @ 1405: uvm_test_top [TAV_TEST] PASS 1 sequence class / items in the sequence: tav_pipe_corner_seq / 30
+UVM_INFO testbench.sv(371) @ 1405: uvm_test_top [TAV_TEST] PASS 2 driven / compared / mismatches: 30 / 30 / 0
+UVM_INFO testbench.sv(371) @ 1405: uvm_test_top [TAV_TEST] PASS 3 cf coverage: 100.00
+UVM_INFO testbench.sv(371) @ 1405: uvm_test_top [TAV_TEST] PASS 4 data_in1 / data_in2 corner coverage: 100.00 / 100.00
+UVM_INFO testbench.sv(391) @ 1405: uvm_test_top [TAV_TEST] coverage: data_in1 100.00%, data_in2 100.00%, cf x data_in1 100.00%, whole group 100.00%
+UVM_INFO testbench.sv(393) @ 1405: uvm_test_top [TAV_TEST] tav_corner_test checks: 4 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1405: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SB]     1
+[TAV_TEST]     7
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_base_test...
+UVM_FATAL testbench.sv(117) @ 0: uvm_test_top.env.agt.drv [TAV_NOVIF] no virtual interface set for uvm_test_top.env.agt.drv.vif
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    2
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    1
+** Report counts by id
+[RNTST]     1
+[TAV_NOVIF]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_uvm.sv, +UVM_TESTNAME=tav_long_test +BUG=2
+UVM_INFO @ 0: reporter [RNTST] Running test tav_long_test...
+UVM_INFO testbench.sv(358) @ 0: uvm_test_top [TAV_TEST] running tav_long_test with sequence class tav_pipe_rand_seq
+UVM_INFO testbench.sv(307) @ 0: uvm_test_top.env.agt.sqr@@seq [TAV_SEQ] no n_items set for uvm_test_top.env.agt.sqr, using 20
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 855: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(243) @ 855: uvm_test_top.env.sb [TAV_SB] compared 20 items, 0 mismatches
+UVM_ERROR testbench.sv(375) @ 855: uvm_test_top [TAV_TEST] FAIL 1 sequence class / items in the sequence: got tav_pipe_rand_seq / 20, expected tav_pipe_rand_seq / 50
+UVM_ERROR testbench.sv(375) @ 855: uvm_test_top [TAV_TEST] FAIL 2 driven / compared / mismatches: got 20 / 20 / 0, expected 50 / 50 / 0
+UVM_INFO testbench.sv(371) @ 855: uvm_test_top [TAV_TEST] PASS 3 cf coverage: 100.00
+UVM_INFO testbench.sv(391) @ 855: uvm_test_top [TAV_TEST] coverage: data_in1 33.33%, data_in2 33.33%, cf x data_in1 33.33%, whole group 50.00%
+UVM_INFO testbench.sv(393) @ 855: uvm_test_top [TAV_TEST] tav_long_test checks: 1 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 855: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SB]     1
+[TAV_SEQ]     1
+[TAV_TEST]     6
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env4_uvm.sv, +UVM_TESTNAME=tav_long_test +BUG=3
+UVM_INFO @ 0: reporter [RNTST] Running test tav_long_test...
+
+Error-[NOA] Null object access
+testbench.sv, 358
+  The object at dereference depth 1 is being used before it was
+  constructed/allocated.
+  Please make sure that the object is allocated before using it.
+
+  #0 in \tav_base_test::end_of_elaboration_phase  at testbench.sv:358
+  #1 in \uvm_end_of_elaboration_phase::exec_func  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_common_phases.svh:153
+  #2 in \uvm_bottomup_phase::execute  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_bottomup_phase.svh:108
+  #3 in \uvm_bottomup_phase::traverse  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_bottomup_phase.svh:81
+  #4 in \uvm_bottomup_phase::traverse  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_bottomup_phase.svh:61
+  #5 in \uvm_phase::execute_phase  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_phase.svh:1396
+  #6 in \uvm_phase::m_run_phases  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_phase.svh:2219
+  #7 in \uvm_root::run_test  at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_root.svh:518
+  #8 in run_test at
+  /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_globals.svh:49
+
+# tav_env4_uvm.sv, +UVM_TESTNAME=tav_corner_test +BUG=4
+UVM_INFO @ 0: reporter [RNTST] Running test tav_corner_test...
+UVM_INFO testbench.sv(358) @ 0: uvm_test_top [TAV_TEST] running tav_corner_test with sequence class tav_pipe_rand_seq
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1405: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(243) @ 1405: uvm_test_top.env.sb [TAV_SB] compared 30 items, 0 mismatches
+UVM_ERROR testbench.sv(375) @ 1405: uvm_test_top [TAV_TEST] FAIL 1 sequence class / items in the sequence: got tav_pipe_rand_seq / 30, expected tav_pipe_corner_seq / 30
+UVM_INFO testbench.sv(371) @ 1405: uvm_test_top [TAV_TEST] PASS 2 driven / compared / mismatches: 30 / 30 / 0
+UVM_INFO testbench.sv(371) @ 1405: uvm_test_top [TAV_TEST] PASS 3 cf coverage: 100.00
+UVM_ERROR testbench.sv(375) @ 1405: uvm_test_top [TAV_TEST] FAIL 4 data_in1 / data_in2 corner coverage: got 33.33 / 33.33, expected 100.00 / 100.00
+UVM_INFO testbench.sv(391) @ 1405: uvm_test_top [TAV_TEST] coverage: data_in1 33.33%, data_in2 33.33%, cf x data_in1 33.33%, whole group 50.00%
+UVM_INFO testbench.sv(393) @ 1405: uvm_test_top [TAV_TEST] tav_corner_test checks: 2 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1405: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_SB]     1
+[TAV_TEST]     7
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
