@@ -1,0 +1,65 @@
+Synopsys VCS on EDA Playground, top module tav_top, default seed.
+Each block below is one run; the plusargs are on the TAV_TOP line.
+
+[TAV_TOP] TEST=directed N=1000 BUG=0
+[TAV_DIR] 5 hand-written vectors
+[TAV_COV] after directed: coverage 69.44%, 7 of 12 bins empty: [sum 0, sat=1] [sum 255, sat=0] [sum 255, sat=1] [sum 256, sat=0] [sum 256, sat=1] [sum 257..509, sat=0] [sum 510, sat=1]
+[TAV_TOP] checked 5 vectors, 0 mismatches -> PASS
+
+[TAV_TOP] TEST=directed N=1000 BUG=1
+[TAV_DIR] 5 hand-written vectors
+[TAV_COV] after directed: coverage 69.44%, 7 of 12 bins empty: (same as above)
+[TAV_TOP] checked 5 vectors, 0 mismatches -> PASS
+
+[TAV_TOP] TEST=directed N=1000 BUG=2
+[TAV_DIR] 5 hand-written vectors
+[TAV_COV] after directed: coverage 69.44%, 7 of 12 bins empty: (same as above)
+[TAV_TOP] checked 5 vectors, 0 mismatches -> PASS
+
+[TAV_TOP] TEST=random N=1000 BUG=0
+[TAV_RND] 1000 random vectors
+[TAV_COV] after random: coverage 77.78%, 4 of 12 bins empty: [sum 0, sat=0] [sum 0, sat=1] [sum 510, sat=0] [sum 510, sat=1]
+[TAV_TOP] checked 1000 vectors, 0 mismatches -> PASS
+
+[TAV_TOP] TEST=random N=1000 BUG=1
+[TAV_RND] 1000 random vectors
+[TAV_CHK] 366 MISMATCH (random) a=29 b=227 sat=0: got y=0 ovf=0, expected y=0 ovf=1
+[TAV_CHK] 461 MISMATCH (random) a=219 b=37 sat=0: got y=0 ovf=0, expected y=0 ovf=1
+[TAV_CHK] 704 MISMATCH (random) a=34 b=222 sat=1: got y=0 ovf=0, expected y=255 ovf=1
+[TAV_RND] first mismatch at random item 366
+[TAV_COV] after random: coverage 77.78%, 4 of 12 bins empty: [sum 0, sat=0] [sum 0, sat=1] [sum 510, sat=0] [sum 510, sat=1]
+[TAV_TOP] checked 1000 vectors, 5 mismatches -> FAIL
+
+[TAV_TOP] TEST=random N=1000 BUG=2
+[TAV_RND] 1000 random vectors
+[TAV_COV] after random: coverage 77.78%, 4 of 12 bins empty: [sum 0, sat=0] [sum 0, sat=1] [sum 510, sat=0] [sum 510, sat=1]
+[TAV_TOP] checked 1000 vectors, 0 mismatches -> PASS
+
+[TAV_TOP] TEST=both N=1000 BUG=0
+[TAV_RND] 1000 random vectors
+[TAV_COV] after random: coverage 77.78%, 4 of 12 bins empty: [sum 0, sat=0] [sum 0, sat=1] [sum 510, sat=0] [sum 510, sat=1]
+[TAV_GAP] hole sum 0 sat=0 -> directed a=0 b=0
+[TAV_GAP] hole sum 0 sat=1 -> directed a=0 b=0
+[TAV_GAP] hole sum 510 sat=0 -> directed a=255 b=255
+[TAV_GAP] hole sum 510 sat=1 -> directed a=255 b=255
+[TAV_GAP] 4 directed vectors added to close holes
+[TAV_COV] after gap closers: coverage 100.00%, 0 of 12 bins empty
+[TAV_TOP] checked 1004 vectors, 0 mismatches -> PASS
+
+[TAV_TOP] TEST=both N=1000 BUG=1
+(random part identical to TEST=random BUG=1: first mismatch at item 366, 5 mismatches)
+[TAV_GAP] 4 directed vectors added to close holes
+[TAV_COV] after gap closers: coverage 100.00%, 0 of 12 bins empty
+[TAV_TOP] checked 1004 vectors, 5 mismatches -> FAIL
+
+[TAV_TOP] TEST=both N=1000 BUG=2
+[TAV_RND] 1000 random vectors
+[TAV_COV] after random: coverage 77.78%, 4 of 12 bins empty: [sum 0, sat=0] [sum 0, sat=1] [sum 510, sat=0] [sum 510, sat=1]
+[TAV_GAP] hole sum 0 sat=0 -> directed a=0 b=0
+[TAV_GAP] hole sum 0 sat=1 -> directed a=0 b=0
+[TAV_GAP] hole sum 510 sat=0 -> directed a=255 b=255
+[TAV_GAP] hole sum 510 sat=1 -> directed a=255 b=255
+[TAV_CHK] 1004 MISMATCH (gap closer) a=255 b=255 sat=1: got y=254 ovf=1, expected y=255 ovf=1
+[TAV_GAP] 4 directed vectors added to close holes
+[TAV_COV] after gap closers: coverage 100.00%, 0 of 12 bins empty
+[TAV_TOP] checked 1004 vectors, 1 mismatches -> FAIL
