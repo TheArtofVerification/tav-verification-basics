@@ -6,7 +6,7 @@ One design (`tav_pipe`), one bench that grows part by part. Each part runs on Sy
 |---|---|---|---|
 | 1 | https://theartofverification.com/build-uvm-environment-part-1/ | `tav_env1_simple.sv`, `tav_env1_uvm.sv`, `expected_output_part1.txt` | design, interface, transaction, driver skeleton |
 | 2 | https://theartofverification.com/build-uvm-environment-part-2/ | `tav_env2_simple.sv`, `tav_env2_uvm.sv`, `tav_env2_rsp.sv`, `expected_output_part2.txt`, `expected_output_rsp.txt` | driver run_phase, sequencer, sequences |
-| 3 | | | monitor, agent, scoreboard, env |
+| 3 | https://theartofverification.com/build-uvm-environment-part-3/ | `tav_env3_simple.sv`, `tav_env3_uvm.sv`, `expected_output_part3.txt` | monitor, agent, scoreboard, env |
 | 4 | | | test, config_db wiring, regression |
 
 ## The design
@@ -62,3 +62,23 @@ Paste a file into testbench.sv on [EDA Playground](https://www.edaplayground.com
 |---|---|
 | (none) | 7 pass, 0 fail (check 7: driver never wrote into `req`) |
 | `+BUG=1` (`set_id_info` forgotten) | `UVM_FATAL [SQRPUT] Driver put a response with null sequence_id` at 65 ns |
+
+## Part 3 checks
+
+| Check | What it tests | Result on VCS |
+|---|---|---|
+| 1 | items driven / items the monitor saw | `23 / 23` |
+| 2 | scoreboard: compared / mismatches | `23 / 0` |
+| 3 | last three results the scoreboard kept | `1234 abcd / abcd 1234 / 1235 1233` |
+| 4 | active agent / passive agent | `sqr drv mon / mon` |
+| 5 | items the passive monitor saw | `23` |
+| 6 | scoreboards the monitor's port reaches | `1` |
+
+| Option | Planted bug | Result |
+|---|---|---|
+| (none) | | 6 pass, 0 fail (ends at 1065 ns) |
+| `+BUG=1` | monitor reads the outputs on the input edge | 23 of 23 mismatches, each result is the previous item's |
+| `+BUG=2` | agent port never connected to the scoreboard | `compared 0 items` error, checks 2, 3 and 6 fail |
+| `+BUG=3` | design computes d2 - d1 on add/sub | 8 of 23 mismatches, all `cf=2` |
+| `+BUG=4` | monitor reuses one item object | compares 23 / 0 pass, the kept items all read `1235 1233` |
+| `+BUG=5` | no drain time | run ends at 1045 ns, monitors see 22 of 23 items |

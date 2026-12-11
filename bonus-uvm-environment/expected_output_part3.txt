@@ -1,0 +1,190 @@
+# tav_env3_simple.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_obs_test...
+UVM_INFO testbench.sv(34) @ 10: uvm_test_top.mon [TAV_MON] saw data = 10, writing it
+UVM_INFO testbench.sv(64) @ 10: uvm_test_top.cnt [TAV_CNT] item number 1
+UVM_INFO testbench.sv(50) @ 10: uvm_test_top.sb [TAV_SB] got data = 10, OK
+UVM_INFO testbench.sv(34) @ 20: uvm_test_top.mon [TAV_MON] saw data = 20, writing it
+UVM_INFO testbench.sv(64) @ 20: uvm_test_top.cnt [TAV_CNT] item number 2
+UVM_INFO testbench.sv(50) @ 20: uvm_test_top.sb [TAV_SB] got data = 20, OK
+UVM_INFO testbench.sv(34) @ 30: uvm_test_top.mon [TAV_MON] saw data = 30, writing it
+UVM_INFO testbench.sv(64) @ 30: uvm_test_top.cnt [TAV_CNT] item number 3
+UVM_INFO testbench.sv(50) @ 30: uvm_test_top.sb [TAV_SB] got data = 30, OK
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 30: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 30: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_CNT]     3
+[TAV_MON]     3
+[TAV_SB]     3
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env3_uvm.sv, no options
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env3_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1065: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(244) @ 1065: uvm_test_top.env.sb [TAV_SB] compared 23 items, 0 mismatches
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 1 items driven / items the monitor saw: 23 / 23
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 2 scoreboard: compared / mismatches: 23 / 0
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 3 last three results the scoreboard kept: 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 4 active agent / passive agent: sqr drv mon / mon
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 5 items the passive monitor saw: 23
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 6 scoreboards the monitor's port reaches: 1
+UVM_INFO testbench.sv(382) @ 1065: uvm_test_top [TAV_ENV3] Checks: 6 pass, 0 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1065: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   11
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV3]     7
+[TAV_SB]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env3_uvm.sv, +BUG=1
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env3_test...
+UVM_ERROR testbench.sv(236) @ 45: uvm_test_top.env.sb [TAV_SB] cf=0 79ab 17ee -> got 0000 0000, expected 79ab 17ee
+UVM_ERROR testbench.sv(236) @ 75: uvm_test_top.env.sb [TAV_SB] cf=1 303b fb7c -> got 79ab 17ee, expected fb7c 303b
+UVM_ERROR testbench.sv(236) @ 115: uvm_test_top.env.sb [TAV_SB] cf=0 39c6 062e -> got fb7c 303b, expected 39c6 062e
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1065: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(244) @ 1065: uvm_test_top.env.sb [TAV_SB] compared 23 items, 23 mismatches
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 1 items driven / items the monitor saw: 23 / 23
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 2 scoreboard: compared / mismatches: got 23 / 23, expected 23 / 0
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 3 last three results the scoreboard kept: got db6b 600c / 1234 abcd / abcd 1234, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 4 active agent / passive agent: sqr drv mon / mon
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 5 items the passive monitor saw: 23
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 6 scoreboards the monitor's port reaches: 1
+UVM_INFO testbench.sv(382) @ 1065: uvm_test_top [TAV_ENV3] Checks: 4 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1065: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    5
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV3]     7
+[TAV_SB]     4
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env3_uvm.sv, +BUG=2
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env3_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1065: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR testbench.sv(243) @ 1065: uvm_test_top.env.sb [TAV_SB] compared 0 items: is the monitor connected to the scoreboard?
+UVM_INFO testbench.sv(244) @ 1065: uvm_test_top.env.sb [TAV_SB] compared 0 items, 0 mismatches
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 1 items driven / items the monitor saw: 23 / 23
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 2 scoreboard: compared / mismatches: got 0 / 0, expected 23 / 0
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 3 last three results the scoreboard kept: got -, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 4 active agent / passive agent: sqr drv mon / mon
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 5 items the passive monitor saw: 23
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 6 scoreboards the monitor's port reaches: got 0, expected 1
+UVM_INFO testbench.sv(382) @ 1065: uvm_test_top [TAV_ENV3] Checks: 3 pass, 3 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1065: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :    4
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV3]     7
+[TAV_SB]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env3_uvm.sv, +BUG=3
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env3_test...
+UVM_ERROR testbench.sv(236) @ 175: uvm_test_top.env.sb [TAV_SB] cf=2 db3f 9438 -> got 6f77 b8f9, expected 6f77 4707
+UVM_ERROR testbench.sv(236) @ 225: uvm_test_top.env.sb [TAV_SB] cf=2 f031 9bfd -> got 8c2e abcc, expected 8c2e 5434
+UVM_ERROR testbench.sv(236) @ 375: uvm_test_top.env.sb [TAV_SB] cf=2 6171 7a6b -> got dbdc 18fa, expected dbdc e706
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1065: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(244) @ 1065: uvm_test_top.env.sb [TAV_SB] compared 23 items, 8 mismatches
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 1 items driven / items the monitor saw: 23 / 23
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 2 scoreboard: compared / mismatches: got 23 / 8, expected 23 / 0
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 3 last three results the scoreboard kept: got 1234 abcd / abcd 1234 / 1235 edcd, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 4 active agent / passive agent: sqr drv mon / mon
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 5 items the passive monitor saw: 23
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 6 scoreboards the monitor's port reaches: 1
+UVM_INFO testbench.sv(382) @ 1065: uvm_test_top [TAV_ENV3] Checks: 4 pass, 2 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1065: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    5
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV3]     7
+[TAV_SB]     4
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env3_uvm.sv, +BUG=4
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env3_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1065: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(244) @ 1065: uvm_test_top.env.sb [TAV_SB] compared 23 items, 0 mismatches
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 1 items driven / items the monitor saw: 23 / 23
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 2 scoreboard: compared / mismatches: 23 / 0
+UVM_ERROR testbench.sv(357) @ 1065: uvm_test_top [TAV_ENV3] FAIL 3 last three results the scoreboard kept: got 1235 1233 / 1235 1233 / 1235 1233, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 4 active agent / passive agent: sqr drv mon / mon
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 5 items the passive monitor saw: 23
+UVM_INFO testbench.sv(353) @ 1065: uvm_test_top [TAV_ENV3] PASS 6 scoreboards the monitor's port reaches: 1
+UVM_INFO testbench.sv(382) @ 1065: uvm_test_top [TAV_ENV3] Checks: 5 pass, 1 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1065: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   10
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV3]     7
+[TAV_SB]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+
+# tav_env3_uvm.sv, +BUG=5
+UVM_INFO @ 0: reporter [RNTST] Running test tav_env3_test...
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 1045: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(244) @ 1045: uvm_test_top.env.sb [TAV_SB] compared 22 items, 0 mismatches
+UVM_ERROR testbench.sv(357) @ 1045: uvm_test_top [TAV_ENV3] FAIL 1 items driven / items the monitor saw: got 23 / 22, expected 23 / 23
+UVM_ERROR testbench.sv(357) @ 1045: uvm_test_top [TAV_ENV3] FAIL 2 scoreboard: compared / mismatches: got 22 / 0, expected 23 / 0
+UVM_ERROR testbench.sv(357) @ 1045: uvm_test_top [TAV_ENV3] FAIL 3 last three results the scoreboard kept: got db6b 600c / 1234 abcd / abcd 1234, expected 1234 abcd / abcd 1234 / 1235 1233
+UVM_INFO testbench.sv(353) @ 1045: uvm_test_top [TAV_ENV3] PASS 4 active agent / passive agent: sqr drv mon / mon
+UVM_ERROR testbench.sv(357) @ 1045: uvm_test_top [TAV_ENV3] FAIL 5 items the passive monitor saw: got 22, expected 23
+UVM_INFO testbench.sv(353) @ 1045: uvm_test_top [TAV_ENV3] PASS 6 scoreboards the monitor's port reaches: 1
+UVM_INFO testbench.sv(382) @ 1045: uvm_test_top [TAV_ENV3] Checks: 2 pass, 4 fail
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 1045: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    4
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TAV_ENV3]     7
+[TAV_SB]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
