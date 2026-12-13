@@ -1,0 +1,96 @@
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, top module tav_top, default seed.
+Each randomize() that fails makes VCS print the solver report shown once per bug below;
+it repeats 10 times per failing check (randomize serials 11-20, 21-30, 31-40). Repeats trimmed.
+
+### no options
+UVM_INFO testbench.sv(77) @ 0: uvm_test_top [TAV_TEST] BUG=0, 10 randomize calls per check
+UVM_INFO testbench.sv(48) @ 0: uvm_test_top [TAV_CHK] PASS 1 base class: randomize failures / len: 0 / 1..15
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_TEST] check 2 object class: tav_long_pkt
+UVM_INFO testbench.sv(48) @ 0: uvm_test_top [TAV_CHK] PASS 2 child override: randomize failures / len: 0 / 76..123
+UVM_INFO testbench.sv(48) @ 0: uvm_test_top [TAV_CHK] PASS 3 inline kind == 3 over soft c_kind: failures / items with kind 3: 0 / 10
+UVM_INFO testbench.sv(109) @ 0: uvm_test_top [TAV_TEST] check 4 c_len.constraint_mode(): p=0 q=1
+UVM_INFO testbench.sv(48) @ 0: uvm_test_top [TAV_CHK] PASS 4 c_len off, inline len > 200: failures / len: 0 / 207..255
+UVM_INFO testbench.sv(122) @ 0: uvm_test_top [TAV_TEST] 4 pass, 0 fail -> PASS
+UVM_ERROR :    0
+
+### +BUG=1
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_TEST] check 2 object class: tav_long_pkt_typo
+
+Solver failed when solving following set of constraints 
+
+rand bit[7:0] len; // rand_mode = ON 
+
+constraint c_len    // (from this) (constraint_mode = ON) (testbench.sv:18)
+{
+   (len inside {[1:16]});
+}
+constraint c_lenn    // (from this) (constraint_mode = ON) (testbench.sv:29)
+{
+   (len inside {[64:128]});
+}
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 61
+  Constraints are inconsistent and cannot be solved.
+(repeated for all 10 randomize calls)
+
+UVM_ERROR testbench.sv(49) @ 0: uvm_test_top [TAV_CHK] FAIL 2 child override: randomize failures / len: got 10 / no values, expected 0 / inside 64..128
+UVM_INFO testbench.sv(122) @ 0: uvm_test_top [TAV_TEST] 3 pass, 1 fail -> FAIL
+UVM_ERROR :    1
+
+### +BUG=2
+UVM_INFO testbench.sv(89) @ 0: uvm_test_top [TAV_TEST] check 2 object class: tav_pkt
+UVM_ERROR testbench.sv(49) @ 0: uvm_test_top [TAV_CHK] FAIL 2 child override: randomize failures / len: got 0 / 1..15, expected 0 / inside 64..128
+UVM_INFO testbench.sv(122) @ 0: uvm_test_top [TAV_TEST] 3 pass, 1 fail -> FAIL
+UVM_ERROR :    1
+(no solver message at all: every randomize() succeeded)
+
+### +BUG=3
+UVM_INFO testbench.sv(48) @ 0: uvm_test_top [TAV_CHK] PASS 2 child override: randomize failures / len: 0 / 76..123
+
+Solver failed when solving following set of constraints 
+
+rand bit[1:0] kind; // rand_mode = ON 
+
+constraint c_kind    // (from this) (constraint_mode = ON) (testbench.sv:34)
+{
+   (kind != 2'h3);
+}
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (testbench.sv:99)
+{
+   (kind == 2'h3);
+}
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 99
+  Constraints are inconsistent and cannot be solved.
+(repeated for all 10 randomize calls)
+
+UVM_ERROR testbench.sv(49) @ 0: uvm_test_top [TAV_CHK] FAIL 3 inline kind == 3 over soft c_kind: failures / items with kind 3: got 10 / 0, expected 0 / 10
+UVM_INFO testbench.sv(122) @ 0: uvm_test_top [TAV_TEST] 3 pass, 1 fail -> FAIL
+UVM_ERROR :    1
+
+### +BUG=4
+UVM_INFO testbench.sv(109) @ 0: uvm_test_top [TAV_TEST] check 4 c_len.constraint_mode(): p=1 q=0
+
+Solver failed when solving following set of constraints 
+
+rand bit[7:0] len; // rand_mode = ON 
+
+constraint c_len    // (from this) (constraint_mode = ON) (testbench.sv:18)
+{
+   (len inside {[1:16]});
+}
+constraint WITH_CONSTRAINT    // (from this) (constraint_mode = ON) (testbench.sv:113)
+{
+   (len > 8'hc8);
+}
+
+Error-[CNST-CIF] Constraints inconsistency failure
+testbench.sv, 113
+  Constraints are inconsistent and cannot be solved.
+(repeated for all 10 randomize calls)
+
+UVM_ERROR testbench.sv(49) @ 0: uvm_test_top [TAV_CHK] FAIL 4 c_len off, inline len > 200: failures / len: got 10 / no values, expected 0 / inside 201..255
+UVM_INFO testbench.sv(122) @ 0: uvm_test_top [TAV_TEST] 3 pass, 1 fail -> FAIL
+UVM_ERROR :    1
