@@ -1,0 +1,59 @@
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, top module tav_top. Times are in ps (timescale 1ns/1ps).
+
+### no options
+UVM_INFO testbench.sv(227) @ 0: uvm_test_top [TAV_TEST] BUG=0
+UVM_INFO testbench.sv(212) @ 115000: uvm_test_top [TAV_ISR] irq seen high at 115000
+UVM_INFO testbench.sv(219) @ 275000: uvm_test_top [TAV_ISR] ISR 1 done at 275000: STATUS was 001
+UVM_INFO testbench.sv(212) @ 285000: uvm_test_top [TAV_ISR] irq seen high at 285000
+UVM_INFO testbench.sv(219) @ 435000: uvm_test_top [TAV_ISR] ISR 2 done at 435000: STATUS was 010
+UVM_INFO testbench.sv(234) @ 695000: uvm_test_top [TAV_TEST] main sequence done at 695000
+UVM_INFO testbench.sv(212) @ 695000: uvm_test_top [TAV_ISR] irq seen high at 695000
+UVM_INFO testbench.sv(219) @ 835000: uvm_test_top [TAV_ISR] ISR 3 done at 835000: STATUS was 100
+UVM_INFO testbench.sv(250) @ 835000: uvm_test_top [TAV_CHK] PASS 1 main items driven: 20
+UVM_INFO testbench.sv(250) @ 835000: uvm_test_top [TAV_CHK] PASS 2 interrupt sources serviced / ISR runs: 3 / 3
+UVM_INFO testbench.sv(250) @ 835000: uvm_test_top [TAV_CHK] PASS 3 main items driven between an ISR's status read and clear: 0
+UVM_INFO testbench.sv(250) @ 835000: uvm_test_top [TAV_CHK] PASS 4 irq at the end of the test: 0
+UVM_INFO testbench.sv(263) @ 835000: uvm_test_top [TAV_TEST] 4 pass, 0 fail -> PASS
+UVM_ERROR :    0
+
+### +BUG=1
+UVM_INFO testbench.sv(212) @ 115000: uvm_test_top [TAV_ISR] irq seen high at 115000
+UVM_INFO testbench.sv(219) @ 275000: uvm_test_top [TAV_ISR] ISR 1 done at 275000: STATUS was 001
+UVM_INFO testbench.sv(212) @ 285000: uvm_test_top [TAV_ISR] irq seen high at 285000
+UVM_INFO testbench.sv(219) @ 435000: uvm_test_top [TAV_ISR] ISR 2 done at 435000: STATUS was 010
+UVM_INFO testbench.sv(234) @ 495000: uvm_test_top [TAV_TEST] main sequence done at 495000
+UVM_INFO testbench.sv(212) @ 495000: uvm_test_top [TAV_ISR] irq seen high at 495000
+UVM_INFO testbench.sv(219) @ 635000: uvm_test_top [TAV_ISR] ISR 3 done at 635000: STATUS was 100
+UVM_INFO testbench.sv(250) @ 635000: uvm_test_top [TAV_CHK] PASS 1 main items driven: 20
+UVM_INFO testbench.sv(250) @ 635000: uvm_test_top [TAV_CHK] PASS 2 interrupt sources serviced / ISR runs: 3 / 3
+UVM_ERROR testbench.sv(251) @ 635000: uvm_test_top [TAV_CHK] FAIL 3 main items driven between an ISR's status read and clear: got 10, expected 0
+UVM_INFO testbench.sv(250) @ 635000: uvm_test_top [TAV_CHK] PASS 4 irq at the end of the test: 0
+UVM_INFO testbench.sv(263) @ 635000: uvm_test_top [TAV_TEST] 3 pass, 1 fail -> FAIL
+UVM_ERROR :    1
+
+### +BUG=2
+UVM_INFO testbench.sv(212) @ 115000: uvm_test_top [TAV_ISR] irq seen high at 115000
+UVM_INFO testbench.sv(219) @ 275000: uvm_test_top [TAV_ISR] ISR 1 done at 275000: STATUS was 001
+UVM_INFO testbench.sv(234) @ 555000: uvm_test_top [TAV_TEST] main sequence done at 555000
+UVM_INFO testbench.sv(241) @ 2575000: uvm_test_top [TAV_TEST] irq still high 2000 ns after the main sequence
+UVM_INFO testbench.sv(250) @ 2575000: uvm_test_top [TAV_CHK] PASS 1 main items driven: 20
+UVM_ERROR testbench.sv(251) @ 2575000: uvm_test_top [TAV_CHK] FAIL 2 interrupt sources serviced / ISR runs: got 1 / 1, expected 3 / 3
+UVM_INFO testbench.sv(250) @ 2575000: uvm_test_top [TAV_CHK] PASS 3 main items driven between an ISR's status read and clear: 0
+UVM_ERROR testbench.sv(251) @ 2575000: uvm_test_top [TAV_CHK] FAIL 4 irq at the end of the test: got 1, expected 0
+UVM_INFO testbench.sv(263) @ 2575000: uvm_test_top [TAV_TEST] 2 pass, 2 fail -> FAIL
+UVM_ERROR :    2
+
+### +BUG=3
+UVM_INFO testbench.sv(212) @ 115000: uvm_test_top [TAV_ISR] irq seen high at 115000
+UVM_INFO testbench.sv(219) @ 275000: uvm_test_top [TAV_ISR] ISR 1 done at 275000: STATUS was 001
+UVM_INFO testbench.sv(212) @ 285000: uvm_test_top [TAV_ISR] irq seen high at 285000
+UVM_INFO testbench.sv(219) @ 435000: uvm_test_top [TAV_ISR] ISR 2 done at 435000: STATUS was 010
+UVM_INFO testbench.sv(234) @ 695000: uvm_test_top [TAV_TEST] main sequence done at 695000
+UVM_INFO uvm_objection.svh(1276) @ 695000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO testbench.sv(212) @ 695000: uvm_test_top [TAV_ISR] irq seen high at 695000
+UVM_INFO testbench.sv(250) @ 695000: uvm_test_top [TAV_CHK] PASS 1 main items driven: 20
+UVM_ERROR testbench.sv(251) @ 695000: uvm_test_top [TAV_CHK] FAIL 2 interrupt sources serviced / ISR runs: got 2 / 2, expected 3 / 3
+UVM_INFO testbench.sv(250) @ 695000: uvm_test_top [TAV_CHK] PASS 3 main items driven between an ISR's status read and clear: 0
+UVM_ERROR testbench.sv(251) @ 695000: uvm_test_top [TAV_CHK] FAIL 4 irq at the end of the test: got 1, expected 0
+UVM_INFO testbench.sv(263) @ 695000: uvm_test_top [TAV_TEST] 2 pass, 2 fail -> FAIL
+UVM_ERROR :    2
