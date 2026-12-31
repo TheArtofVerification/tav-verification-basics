@@ -1,0 +1,104 @@
+Synopsys VCS X-2025.06-SP1, UVM 1.2, EDA Playground, 31 Dec 2026.
+Trimmed: UVM library banners removed, repeated assertion errors shown once with a count.
+
+===== Run 1 =====
+Compile Options: +define+CDC_MSI
+Run Options:     (none)
+
+[TAV_RUN] ===== CORRECT FIFO, injection ON =====
+@ 4525000: [CDC_COV] ratio_x10=32 ratio=25.0% fifo=100.0%
+@ 4525000: [CDC_SB] writes=300 reads=300 errors=0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[CDC_MSI] g_sync[0].u_w2r late captures=23
+[CDC_MSI] g_sync[0].u_r2w late captures=37
+[CDC_MSI] g_sync[1].u_w2r late captures=14
+[CDC_MSI] g_sync[1].u_r2w late captures=19
+[CDC_MSI] g_sync[2].u_w2r late captures=9
+[CDC_MSI] g_sync[2].u_r2w late captures=11
+[CDC_MSI] g_sync[3].u_w2r late captures=5
+[CDC_MSI] g_sync[3].u_r2w late captures=6
+[CDC_MSI] g_sync[4].u_w2r late captures=7
+[CDC_MSI] g_sync[4].u_r2w late captures=5
+
+===== Run 2 =====
+Compile Options: +define+CDC_MSI +define+BUG_UNSYNCED
+Run Options:     (none)
+
+[TAV_RUN] ===== BUG_UNSYNCED (full uses the raw read pointer), injection ON =====
+UVM_ERROR @ 529000: [CDC_SVA] more words stored than the FIFO can hold   (first of 335)
+@ 4525000: [CDC_COV] ratio_x10=32 ratio=25.0% fifo=100.0%
+@ 4525000: [CDC_SB] writes=300 reads=300 errors=0
+UVM_ERROR : 335
+UVM_FATAL : 0
+[CDC_MSI] g_sync[0].u_w2r late captures=2
+[CDC_MSI] g_sync[0].u_r2w late captures=37
+[CDC_MSI] g_sync[1].u_w2r late captures=0
+[CDC_MSI] g_sync[1].u_r2w late captures=19
+[CDC_MSI] g_sync[2].u_w2r late captures=1
+[CDC_MSI] g_sync[2].u_r2w late captures=11
+[CDC_MSI] g_sync[3].u_w2r late captures=0
+[CDC_MSI] g_sync[3].u_r2w late captures=6
+[CDC_MSI] g_sync[4].u_w2r late captures=0
+[CDC_MSI] g_sync[4].u_r2w late captures=5
+
+===== Run 3 =====
+Compile Options: +define+CDC_MSI +define+BUG_BINARY
+Run Options:     (none)
+
+[TAV_RUN] ===== BUG_BINARY (read pointer crosses in binary), injection ON =====
+UVM_ERROR @ 627000: [CDC_SVA] more words stored than the FIFO can hold   (first of 21)
+@ 4525000: [CDC_COV] ratio_x10=32 ratio=25.0% fifo=100.0%
+@ 4525000: [CDC_SB] writes=300 reads=300 errors=0
+UVM_ERROR : 21
+UVM_FATAL : 0
+[CDC_MSI] g_sync[0].u_w2r late captures=28
+[CDC_MSI] g_sync[0].u_r2w late captures=68
+[CDC_MSI] g_sync[1].u_w2r late captures=10
+[CDC_MSI] g_sync[1].u_r2w late captures=33
+[CDC_MSI] g_sync[2].u_w2r late captures=7
+[CDC_MSI] g_sync[2].u_r2w late captures=18
+[CDC_MSI] g_sync[3].u_w2r late captures=4
+[CDC_MSI] g_sync[3].u_r2w late captures=9
+[CDC_MSI] g_sync[4].u_w2r late captures=6
+[CDC_MSI] g_sync[4].u_r2w late captures=5
+
+===== Run 4 =====
+Compile Options: +define+CDC_MSI +define+BUG_BINARY
+Run Options:     +CDC_NO_MSI
+
+[TAV_RUN] ===== BUG_BINARY (read pointer crosses in binary), injection OFF =====
+@ 4525000: [CDC_COV] ratio_x10=32 ratio=25.0% fifo=100.0%
+@ 4525000: [CDC_SB] writes=300 reads=300 errors=0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[CDC_MSI] g_sync[0].u_w2r late captures=0
+[CDC_MSI] g_sync[0].u_r2w late captures=0
+[CDC_MSI] g_sync[1].u_w2r late captures=0
+[CDC_MSI] g_sync[1].u_r2w late captures=0
+[CDC_MSI] g_sync[2].u_w2r late captures=0
+[CDC_MSI] g_sync[2].u_r2w late captures=0
+[CDC_MSI] g_sync[3].u_w2r late captures=0
+[CDC_MSI] g_sync[3].u_r2w late captures=0
+[CDC_MSI] g_sync[4].u_w2r late captures=0
+[CDC_MSI] g_sync[4].u_r2w late captures=0
+
+===== Run 5 =====
+Compile Options: +define+CDC_MSI
+Run Options:     +WPER_PS=8000 +RPER_PS=3000
+
+[TAV_RUN] ===== CORRECT FIFO, injection ON =====
+@ 4051000: [CDC_COV] ratio_x10=3 ratio=25.0% fifo=40.0%
+@ 4051000: [CDC_SB] writes=300 reads=300 errors=0
+UVM_ERROR : 0
+UVM_FATAL : 0
+[CDC_MSI] g_sync[0].u_w2r late captures=32
+[CDC_MSI] g_sync[0].u_r2w late captures=20
+[CDC_MSI] g_sync[1].u_w2r late captures=17
+[CDC_MSI] g_sync[1].u_r2w late captures=16
+[CDC_MSI] g_sync[2].u_w2r late captures=11
+[CDC_MSI] g_sync[2].u_r2w late captures=7
+[CDC_MSI] g_sync[3].u_w2r late captures=2
+[CDC_MSI] g_sync[3].u_r2w late captures=7
+[CDC_MSI] g_sync[4].u_w2r late captures=5
+[CDC_MSI] g_sync[4].u_r2w late captures=6
