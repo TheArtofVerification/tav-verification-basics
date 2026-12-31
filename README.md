@@ -48,6 +48,7 @@ Each lesson takes one small design, plants bugs in it, and shows a bench finding
 | [SystemVerilog Assertion Examples with Timing Diagrams](https://theartofverification.com/systemverilog-assertion-operators-examples/) | [`bonus-sva-operators-examples`](bonus-sva-operators-examples/) |
 | [SVA Examples Part 2: $stable, $past, disable iff and Repetition](https://theartofverification.com/sva-stable-past-repetition-examples/) | [`bonus-sva-part-2-examples`](bonus-sva-part-2-examples/) |
 | [Build a UVM Environment, Part 1: Design, Interface, Transaction and Driver](https://theartofverification.com/build-uvm-environment-part-1/) | [`bonus-uvm-environment`](bonus-uvm-environment/) |
+| [CDC Verification in 2027: Synchronizers, RDC, SVA and UVM Guide](https://theartofverification.com/clock-domain-crossing-cdc-verification/) | [`bonus-cdc-verification`](bonus-cdc-verification/) |
 
 ## How to run any demo
 
